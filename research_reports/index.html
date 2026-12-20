@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>外资报告本月看板｜2026年12月</title>
+<style>
+:root{--ink:#17253b;--muted:#637086;--navy:#102a43;--blue:#2f62c4;--line:#dfe6ee;--paper:#f4f7fb;--card:#fff;--gold:#b6822f;--red:#a53b3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;line-height:1.75}
+.container{max-width:1280px;margin:0 auto;padding:0 28px}header{background:linear-gradient(125deg,#0c223a 0%,#173f67 72%,#27547b 100%);color:#fff;padding:44px 0 36px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#bcd4e8}h1{font-size:34px;line-height:1.3;margin:8px 0 12px}.headline{font-size:19px;max-width:920px;margin:0;color:#edf6fc;font-weight:500}
+.range-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.range-pill{border:1px solid #ffffff38;background:#ffffff0d;padding:5px 12px;border-radius:999px;font-size:13px;color:#dce9f4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-1px;padding:24px 0 4px}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 5px 18px #19345308}.stat strong{display:block;font-size:28px;line-height:1.2;color:var(--navy)}.stat span{font-size:13px;color:var(--muted)}
+.section{margin-top:30px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}h2{font-size:21px;margin:0;color:var(--navy)}.section-title small{color:var(--muted)}
+.overview{background:#fff;border-left:4px solid var(--gold);padding:22px 25px;border-radius:0 12px 12px 0;box-shadow:0 5px 18px #19345308}.overview p{margin:0;text-align:justify}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category-card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;color:inherit;font:inherit;transition:.18s}.category-card:hover{border-color:#8ca9ce;transform:translateY(-2px)}.category-card>div{display:flex;justify-content:space-between;align-items:center}.category-card span{font-weight:700}.category-card strong{font-size:24px;color:var(--blue)}.category-card p{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.65}
+.warnings{background:#fffaf0;border:1px solid #ead9b6;border-radius:12px;padding:16px 22px;color:#705526}.warnings h2{font-size:16px;color:#705526}.warnings ul{margin:8px 0 0;padding-left:20px;font-size:13px}.failure{background:#fff1f1;border-color:#e5bcbc;color:var(--red)}
+.filters{position:sticky;top:0;z-index:10;background:#f4f7fbf2;backdrop-filter:blur(8px);padding:14px 0;border-bottom:1px solid var(--line);margin-top:28px}.filter-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr) auto;gap:10px}input,select,.reset{width:100%;border:1px solid #cdd8e4;background:#fff;color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px}.reset{cursor:pointer;width:auto;white-space:nowrap}.reset:hover{border-color:var(--blue);color:var(--blue)}
+.results-line{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;color:var(--muted);font-size:13px}.reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.report-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;box-shadow:0 4px 14px #19345306}.report-card[hidden]{display:none}.report-top{display:flex;justify-content:space-between;align-items:center}.report-no{font-family:Georgia,serif;color:#9aabc0;font-size:18px}.chips{display:flex;gap:6px}.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:#eef2f7;color:#53657b}.chip.theme{background:#eaf0fb;color:#2f5a9e}h3{font-size:18px;line-height:1.55;margin:12px 0 9px;color:var(--navy)}.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px}.summary{font-size:14px;text-align:justify;margin:14px 0;color:#36465a}details{margin-top:auto;border-top:1px solid #edf1f5;padding-top:10px}details summary{cursor:pointer;color:var(--blue);font-size:13px}details ol{padding-left:20px;margin:12px 0 0;font-size:13px;color:#46586d}details li{margin:7px 0}.report-footer{margin-top:16px;display:flex;align-items:center;gap:12px}.pdf-link{flex:none;color:#fff;background:var(--navy);text-decoration:none;padding:7px 13px;border-radius:7px;font-size:13px}.pdf-link:hover{background:var(--blue)}.filename{font-size:11px;color:#8491a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty-state{text-align:center;background:#fff;border:1px dashed #b9c8d8;border-radius:14px;padding:50px 25px;color:var(--muted)}.empty-state[hidden]{display:none}.empty-state h2{color:var(--muted)}.empty-icon{font-size:40px;color:#9cb2c8}footer{margin:38px 0 28px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:900px){.categories{grid-template-columns:repeat(2,1fr)}.reports{grid-template-columns:1fr}.filter-grid{grid-template-columns:repeat(2,1fr)}.reset{width:100%}}
+@media(max-width:600px){.container{padding:0 16px}h1{font-size:27px}.stats{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:1fr}.filter-grid{grid-template-columns:1fr}.filters{position:static}.report-card{padding:18px}}
+@media print{.filters,.pdf-link{display:none}body{background:#fff}.report-card{break-inside:avoid}}
+</style></head><body>
+<header><div class="container"><div class="eyebrow">LOCAL RESEARCH LIBRARY · MONTHLY REVIEW</div><h1>外资报告 · 本月看板</h1><p class="headline">2027年展望聚焦利率先紧后松、AI投资韧性与能源供给再平衡</p><div class="range-row"><span class="range-pill">2026年12月</span><span class="range-pill">日期范围：2026-12-01 至 2026-12-20</span><span class="range-pill">按报告日期筛选</span></div><p class="public-note" style="margin-top:12px;font-size:13px;color:#d9e5f2">公开版本仅展示报告分类与中文摘要，不提供 PDF 原文下载。</p></div></header>
+<main class="container">
+<section class="stats"><div class="stat"><strong>28</strong><span>本月报告</span></div><div class="stat"><strong>7</strong><span>非空主题分类</span></div><div class="stat"><strong>7</strong><span>覆盖机构（含未注明）</span></div><div class="stat"><strong>28</strong><span>全量有效摘要</span></div></section>
+<section class="section"><div class="section-title"><h2>本月主线</h2><small>跨机构观点归纳 · 非收益保证</small></div><div class="overview"><p>本月28份有效报告围绕2027年展望形成三条主线。第一，利率路径仍是跨资产定价核心：花旗与摩根大通均关注美联储年初继续收紧的风险，但花旗更强调下半年通胀基数改善后的久期机会；黄金、信用债和股票波动率报告也分别把货币市场倒挂、票息缓冲和AI信用利差作为观察信号。第二，AI投资韧性获得花旗、野村、高盛多份报告支持，已承诺资本开支、云厂商现金流和在建数据中心构成近端支撑；分歧集中在2028年以后收入兑现、融资压力、监管许可及对传统行业定价权的侵蚀，不能把投资增长直接等同于股东回报。第三，能源与金属处于供给恢复和能源安全投资并行阶段：美银和摩根士丹利均预计2027年油市过剩，但短期中东风险仍支撑近月价格；铜与黄金的中期机会依赖利率转向和实物需求验证。中国资产方面，内需、地产链与跨国企业信心仍偏弱，报告更强调A股结构性成长、优质收益及公司分化。区域配置上，美国AI链、日本核电与航运、欧洲AI应用均有局部机会，但许可、项目延误和估值是共同约束。后续重点跟踪通胀和央行表态、云厂商现金流与发行、OECD商业库存、中国内需及地缘局势；以上内容仅为报告观点归纳，不构成收益保证。</p></div></section>
+<section class="section"><div class="section-title"><h2>分类汇总</h2><small>点击卡片可筛选主题</small></div><div class="categories"><button class="category-card" data-theme-filter="美股" type="button">
+<div><span>美股</span><strong>4</strong></div><p>AI与数据中心仍是主线，但估值、现金流、监管和盈利持续性分化；涵盖Anthropic、医疗生物科技、美国公用事业和工程建筑。</p></button><button class="category-card" data-theme-filter="A股" type="button">
+<div><span>A股</span><strong>2</strong></div><p>中国股票整体仍受内需与盈利下修约束，小家电需求谨慎；配置上偏好结构性成长、优质收益和A股相对离岸市场。</p></button><button class="category-card" data-theme-filter="美债" type="button">
+<div><span>美债</span><strong>3</strong></div><p>全球利率展望关注美联储先鹰后转及下半年久期机会；美国投资级信用债依靠票息并警惕净供给与AI颠覆，RMBS偏好非QM BBB。</p></button><button class="category-card" data-theme-filter="商品" type="button">
+<div><span>商品</span><strong>8</strong></div><p>油市基准转向2027年过剩但短期地缘风险未消；铜短期谨慎、后续仍存上行空间；黄金等待利率信号，中国金属需求驱动收窄。</p></button><button class="category-card" data-theme-filter="衍生品" type="button">
+<div><span>衍生品</span><strong>2</strong></div><p>全球利率期权在债券上涨后重建执行结构；股票波动率关注AI集中度、杠杆ETF、信用对冲及分散保护。</p></button><button class="category-card" data-theme-filter="量化主题" type="button">
+<div><span>量化主题</span><strong>1</strong></div><p>跨资产技术信号冲突，2027年宜逐季确认价格、控制风险和止损，不宜把历史类比当作确定预测。</p></button><button class="category-card" data-theme-filter="其他" type="button">
+<div><span>其他</span><strong>8</strong></div><p>覆盖大中华区公用事业、台湾利率、数字资产、日本核电与航运、欧洲AI调研、美国AI宏观及投资原则，信息范围较广。</p></button></div></section>
+<section class="section"><div class="warnings"><h2>运行提示与警告</h2><ul><li>根目录有 1 份文件与成功归档报告 SHA-256 相同，已标记重复跳过并保留原文件，未重复收录。</li><li>《投资原则与检查清单》未在正文或文件名中识别到可靠报告日期，按规则使用文件修改时间 2026-12-20；机构字段依正文情况记为“未注明”。</li></ul></div></section>
+<div class="filters"><div class="filter-grid"><input aria-label="搜索报告" id="search" placeholder="搜索标题、摘要或机构" type="search"/><select aria-label="主题筛选" id="theme"><option value="">全部主题</option><option value="A股">A股</option><option value="其他">其他</option><option value="商品">商品</option><option value="美债">美债</option><option value="美股">美股</option><option value="衍生品">衍生品</option><option value="量化主题">量化主题</option></select><select aria-label="区域筛选" id="region"><option value="">全部区域</option><option value="中国内地">中国内地</option><option value="全球">全球</option><option value="其他">其他</option><option value="日本">日本</option><option value="欧洲">欧洲</option><option value="美国">美国</option></select><select aria-label="机构筛选" id="institution"><option value="">全部机构</option><option value="摩根士丹利">摩根士丹利</option><option value="摩根大通">摩根大通</option><option value="未注明">未注明</option><option value="美银">美银</option><option value="花旗">花旗</option><option value="野村">野村</option><option value="高盛">高盛</option></select><button class="reset" id="reset" type="button">重置筛选</button></div></div>
+<div class="results-line"><span id="result-count">显示 28 / 28 篇</span><span>PDF 原文不公开，保留在本地归档</span></div>
+<section class="reports" id="reports"><article class="report-card" data-institution="未注明" data-region="其他" data-search="投资原则与检查清单 该资料汇编多位投资人的原则与检查清单，核心是建立可重复的研究和决策流程，而非给出市场点位预测。主清单涵盖估值安全边际、资本回报、机会成本、管理层能力与诚信、竞争壁垒、产品经济性及承受损失能力；流程强调从原始披露出发、先独立估值再对照市场价格，并通过竞争对手访谈和失败预演核验假设。对组合而言，重点是以基本面证据、纪律和耐心降低永久资本损失。局限是内容多为原则汇编，实际执行仍依赖行业适配与主观判断。 未注明" data-theme="其他">
+<div class="report-top"><span class="report-no">01</span><div class="chips"><span class="chip theme">其他</span><span class="chip">其他</span></div></div>
+<h3>投资原则与检查清单</h3>
+<div class="meta"><span>未注明</span><span>2026-12-20</span><span>文件修改时间</span></div>
+<p class="summary">该资料汇编多位投资人的原则与检查清单，核心是建立可重复的研究和决策流程，而非给出市场点位预测。主清单涵盖估值安全边际、资本回报、机会成本、管理层能力与诚信、竞争壁垒、产品经济性及承受损失能力；流程强调从原始披露出发、先独立估值再对照市场价格，并通过竞争对手访谈和失败预演核验假设。对组合而言，重点是以基本面证据、纪律和耐心降低永久资本损失。局限是内容多为原则汇编，实际执行仍依赖行业适配与主观判断。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>芒格式四项筛选为理解业务、可持续竞争优势、能干且可信的管理层，以及具有安全边际的价格。</li><li>研究顺序强调监管文件、公告和电话会等原始资料，卖方研究仅用于核对市场共识。</li><li>估值应先于市场价格观察，从资产价值、盈利能力、特许经营权与成长价值分层分析。</li><li>最终检查包括失败预演、永久资本受损路径、持有期限和相对最佳机会的比较。</li><li>检查清单应精确、高效且仅提醒关键步骤，不能替代具体公司的独立研究与判断。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-20_未注明_其他_其他_投资原则与检查清单.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="美国" data-search="美洲电力公用事业：ERCOT提交审计结果，大负荷通电重启，2027年或更明朗 高盛认为ERCOT恢复合格基荷项目通电审批，对得州公用事业和独立发电商构成边际利好，但最终负荷规模与落地时间仍不清晰。审计识别73GW合格基荷和107GW已研究负荷，Batch Zero研究报告推迟至2027年10月、最终输电计划定于2028年3月。SRE与AEP或受益于输电投资，VST和NRG则受益于需求兑现后的电价上行。争议解决、项目退出和审批延误仍可能推迟市场趋紧，短期盈利受既有套保缓冲。 高盛" data-theme="美股">
+<div class="report-top"><span class="report-no">02</span><div class="chips"><span class="chip theme">美股</span><span class="chip">美国</span></div></div>
+<h3>美洲电力公用事业：ERCOT提交审计结果，大负荷通电重启，2027年或更明朗</h3>
+<div class="meta"><span>高盛</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">高盛认为ERCOT恢复合格基荷项目通电审批，对得州公用事业和独立发电商构成边际利好，但最终负荷规模与落地时间仍不清晰。审计识别73GW合格基荷和107GW已研究负荷，Batch Zero研究报告推迟至2027年10月、最终输电计划定于2028年3月。SRE与AEP或受益于输电投资，VST和NRG则受益于需求兑现后的电价上行。争议解决、项目退出和审批延误仍可能推迟市场趋紧，短期盈利受既有套保缓冲。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>符合要求的基荷项目可立即恢复通电审批，开发商须在2027年1月29日前退出、缩减或调整负荷。</li><li>Batch Zero研究报告计划于2027年10月8日发布，最终输电计划预计2028年3月6日完成。</li><li>2028年基荷和已研究负荷合计约95GW，其中约22GW已经通电，标题数字并非全部为新增需求。</li><li>Oncor现有基础资本计划为475亿美元，另有100亿美元增量机会，尚未计入Batch Zero相关资本。</li><li>若负荷增长放缓，电价可能承压，但既有2027年套保降低了近期盈利风险。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_高盛_美国_美股_美洲电力公用事业：ERCOT提交审计结果，大负荷通电重启，2027年或更明朗.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="美国" data-search="美洲医疗保健：生物科技——ASH年会重点更新的专家观点 高盛在ASH会议后访谈血液肿瘤专家，梳理多发性骨髓瘤和大B细胞淋巴瘤疗法竞争。专家认为anito-cel早期疗效可比Carvykti且安全性有差异，但仍需1.5至2年验证长期持续性；双靶点及三靶点抗体、CAR-T序贯和体内CAR-T可能重塑治疗格局。LYEL的ronde-cel数据获积极评价，三期头对头试验是后续关键。该报告偏临床与产品竞争分析，主要风险是耐久性、安全性、监管审批、报销及商业化不及预期。 高盛" data-theme="美股">
+<div class="report-top"><span class="report-no">03</span><div class="chips"><span class="chip theme">美股</span><span class="chip">美国</span></div></div>
+<h3>美洲医疗保健：生物科技——ASH年会重点更新的专家观点</h3>
+<div class="meta"><span>高盛</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">高盛在ASH会议后访谈血液肿瘤专家，梳理多发性骨髓瘤和大B细胞淋巴瘤疗法竞争。专家认为anito-cel早期疗效可比Carvykti且安全性有差异，但仍需1.5至2年验证长期持续性；双靶点及三靶点抗体、CAR-T序贯和体内CAR-T可能重塑治疗格局。LYEL的ronde-cel数据获积极评价，三期头对头试验是后续关键。该报告偏临床与产品竞争分析，主要风险是耐久性、安全性、监管审批、报销及商业化不及预期。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>约60%至65%的医生偏好Carvykti，约三分之一可能在anito-cel商业化后采用，以规避部分神经毒性。</li><li>专家所在中心预计初始用药结构为Carvykti与anito-cel约80比20。</li><li>专家预计强生ramtamig等双抗原三特异性抗体最终可能取代部分双特异性抗体。</li><li>ronde-cel的三期PiNACLE-H2H研究若取得积极结果，可能确立其在二线LBCL中的优先地位。</li><li>体内CAR-T已建立概念验证，但仍需长期安全性与耐久性数据，LBCL关注3年数据。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_高盛_美国_美股_美洲医疗保健：生物科技——ASH年会重点更新的专家观点.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="欧洲" data-search="欧洲路演：AI应用、网络安全、政策与供应链瓶颈调研要点 该文件是高盛欧洲AI与半导体研讨会访谈的导读，而非完整会议纪要。报告列示约50位演讲者相关讨论，议题涵盖AI采用阶段与应用案例、投资回报和商业化经济性、网络安全、政策监管及供应链瓶颈，并链接ASML、英飞凌、Logitech、Technoprobe等公司的后续研究。正文未披露具体盈利预测、价格目标或量化行业结论，因此不宜从本文件推导额外投资判断；其主要局限是信息停留在议程和主题层面，具体观点需回到所列原始研究核验。 高盛" data-theme="其他">
+<div class="report-top"><span class="report-no">04</span><div class="chips"><span class="chip theme">其他</span><span class="chip">欧洲</span></div></div>
+<h3>欧洲路演：AI应用、网络安全、政策与供应链瓶颈调研要点</h3>
+<div class="meta"><span>高盛</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">该文件是高盛欧洲AI与半导体研讨会访谈的导读，而非完整会议纪要。报告列示约50位演讲者相关讨论，议题涵盖AI采用阶段与应用案例、投资回报和商业化经济性、网络安全、政策监管及供应链瓶颈，并链接ASML、英飞凌、Logitech、Technoprobe等公司的后续研究。正文未披露具体盈利预测、价格目标或量化行业结论，因此不宜从本文件推导额外投资判断；其主要局限是信息停留在议程和主题层面，具体观点需回到所列原始研究核验。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>访谈围绕欧洲AI与半导体研讨会展开，正文称会议有约50位演讲者。</li><li>录音日期为2026年12月3日，报告发布日期为12月17日。</li><li>已明确列出的讨论主题为AI采用与用例、ROI、网络安全、政策监管和供应链瓶颈。</li><li>相关研究覆盖ASML、英飞凌、Logitech、Technoprobe及BE Semiconductor等公司。</li><li>本文件没有提供可直接核验的盈利预测、目标价或具体研讨会发言结论。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_高盛_欧洲_其他_欧洲路演：AI应用、网络安全、政策与供应链瓶颈调研要点.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="美国" data-search="抵押贷款与结构化产品交易：Rocket二次留置权提前还款向行业均值收敛 高盛指出，美国住宅抵押结构化产品中，非合格抵押贷款RMBS的BBB级相对AAA级有95个基点点差，高于封闭式二次留置权CES的75个基点，因此更偏好非QM BBB。Rocket服务贷款的提前还款速度仍高于CES整体，但差距已从2025年4至5月的7至8 CPR收窄至约3 CPR，并在不同年份贷款中广泛放缓。利率上升削弱延长贷款期限的降月供吸引力，是收敛的重要解释；后续风险包括利率路径、贷款期限结构与展期风险。 高盛" data-theme="美债">
+<div class="report-top"><span class="report-no">05</span><div class="chips"><span class="chip theme">美债</span><span class="chip">美国</span></div></div>
+<h3>抵押贷款与结构化产品交易：Rocket二次留置权提前还款向行业均值收敛</h3>
+<div class="meta"><span>高盛</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">高盛指出，美国住宅抵押结构化产品中，非合格抵押贷款RMBS的BBB级相对AAA级有95个基点点差，高于封闭式二次留置权CES的75个基点，因此更偏好非QM BBB。Rocket服务贷款的提前还款速度仍高于CES整体，但差距已从2025年4至5月的7至8 CPR收窄至约3 CPR，并在不同年份贷款中广泛放缓。利率上升削弱延长贷款期限的降月供吸引力，是收敛的重要解释；后续风险包括利率路径、贷款期限结构与展期风险。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>非QM与CES的BBB相对AAA点差分别为95和75个基点，CES BBB还比非QM BBB窄25个基点。</li><li>Rocket与CES整体提前还款速度差距已由峰值7至8 CPR降至约3 CPR。</li><li>30年期CES约占2026年前八个月新增二次留置权发放量的20%至25%，近期占比可能下降。</li><li>较低信用质量借款人的提前还款爬坡更陡，可能与其更愿意延长贷款期限有关。</li><li>非QM BBB的四年赎回和展期风险被认为较低，依据是高盛对前端收益率低于远期曲线的预测。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_高盛_美国_美债_抵押贷款与结构化产品交易：Rocket二次留置权提前还款向行业均值收敛.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="中国内地" data-search="中国小家电：份额虽跑赢，2027年需求仍弱；苏泊尔降至中性、重申九阳卖出 高盛对中国小家电2027年需求保持谨慎，认为近期股价上涨已较多反映利润率修复，而国内可选消费疲弱、竞争改善有限，海外代工业务也难以大幅加速。公司分化仍是主线：苏泊尔基本面和现金流相对稳健，但估值与股息吸引力下降，评级由买入降至中性；九阳因基本面较弱且估值偏高维持卖出，新宝股份和小熊电器维持中性。风险主要来自消费、原材料、竞争、汇率及海外订单变化。 高盛" data-theme="A股">
+<div class="report-top"><span class="report-no">06</span><div class="chips"><span class="chip theme">A股</span><span class="chip">中国内地</span></div></div>
+<h3>中国小家电：份额虽跑赢，2027年需求仍弱；苏泊尔降至中性、重申九阳卖出</h3>
+<div class="meta"><span>高盛</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">高盛对中国小家电2027年需求保持谨慎，认为近期股价上涨已较多反映利润率修复，而国内可选消费疲弱、竞争改善有限，海外代工业务也难以大幅加速。公司分化仍是主线：苏泊尔基本面和现金流相对稳健，但估值与股息吸引力下降，评级由买入降至中性；九阳因基本面较弱且估值偏高维持卖出，新宝股份和小熊电器维持中性。风险主要来自消费、原材料、竞争、汇率及海外订单变化。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>覆盖公司2026年收入和净利润加权平均预计分别同比下降2%和28%。</li><li>苏泊尔目标价由52元微调至51元，2027年预期市盈率20.5倍，高于历史中位数18.5倍。</li><li>苏泊尔股息率降至3.9%，预计未来分红率不低于80%，2026至2029年EPS复合增速预计7%。</li><li>九阳2027年预期市盈率超过100倍，而历史平均前瞻市盈率约18倍，估值仍显偏高。</li><li>覆盖公司2026至2028年EPS预测整体调整为下调5%至上调1%，公司间方向和幅度不同。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_高盛_中国内地_A股_中国小家电：份额虽跑赢，2027年需求仍弱；苏泊尔降至中性、重申九阳卖出.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="美国" data-search="美国投资级信用债：2027年展望——乐观路径与边缘情景 花旗认为2027年美国投资级信用债的风险定价错位：超大规模云厂商利差已反映供给压力，而其他行业近乎按完美情形定价。基准假设六家云厂商美元债发行降至2050亿美元、AI投资回报在2028至2029年逐步覆盖资本开支，科技板块有望相对非科技收窄。指数OAS预计维持103个基点，总回报与超额回报预测分别为5.9%和1.3%，主要依靠票息。净供给升至约1万亿美元、杠杆并购及AI侵蚀传统行业定价权，是利差走阔的主要边缘风险。 花旗" data-theme="美债">
+<div class="report-top"><span class="report-no">07</span><div class="chips"><span class="chip theme">美债</span><span class="chip">美国</span></div></div>
+<h3>美国投资级信用债：2027年展望——乐观路径与边缘情景</h3>
+<div class="meta"><span>花旗</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">花旗认为2027年美国投资级信用债的风险定价错位：超大规模云厂商利差已反映供给压力，而其他行业近乎按完美情形定价。基准假设六家云厂商美元债发行降至2050亿美元、AI投资回报在2028至2029年逐步覆盖资本开支，科技板块有望相对非科技收窄。指数OAS预计维持103个基点，总回报与超额回报预测分别为5.9%和1.3%，主要依靠票息。净供给升至约1万亿美元、杠杆并购及AI侵蚀传统行业定价权，是利差走阔的主要边缘风险。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>超大规模云厂商利差约171个基点，平均评级高于A+，相对指数仍有约68个基点点差。</li><li>六家云厂商2027年自由现金流缺口预计约3400亿美元，美元投资级债发行预计由2320亿降至2050亿美元。</li><li>2027年投资级债净供给预计由略高于9000亿美元升至约1万亿美元。</li><li>指数OAS每走阔1个基点约损耗6个基点超额回报，超额回报的盈亏平衡点约为123个基点。</li><li>AI带来的颠覆风险可能从软件扩展至医疗、法律数据、保险经纪和财富管理等行业。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_花旗_美国_美债_美国投资级信用债：2027年展望——乐观路径与边缘情景.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="全球" data-search="数字资产视点：2027年展望——从应用乐观转向量子风险 花旗将量子及AI驱动的加密安全威胁置于2027年数字资产展望核心，认为其已盖过采用率上升的乐观叙事。比特币和以太坊12个月基准目标分别为72597美元和2453美元，且基准情形不假设ETF净流入；熊市目标显著更低，反映黑客与休眠钱包的非对称下行风险。以太坊计划2027年上半年推进后量子安全，比特币开发者拟1月底前形成提案，但花旗质疑交付速度。稳定币与代币化仍是亮点，监管、机构信心和股市则是主要宏观风险。 花旗" data-theme="其他">
+<div class="report-top"><span class="report-no">08</span><div class="chips"><span class="chip theme">其他</span><span class="chip">全球</span></div></div>
+<h3>数字资产视点：2027年展望——从应用乐观转向量子风险</h3>
+<div class="meta"><span>花旗</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">花旗将量子及AI驱动的加密安全威胁置于2027年数字资产展望核心，认为其已盖过采用率上升的乐观叙事。比特币和以太坊12个月基准目标分别为72597美元和2453美元，且基准情形不假设ETF净流入；熊市目标显著更低，反映黑客与休眠钱包的非对称下行风险。以太坊计划2027年上半年推进后量子安全，比特币开发者拟1月底前形成提案，但花旗质疑交付速度。稳定币与代币化仍是亮点，监管、机构信心和股市则是主要宏观风险。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>比特币和以太坊牛市目标分别为94064美元和3122美元，熊市目标为27729美元和872美元。</li><li>DefiLlama估计31.5%的比特币供应位于公钥已暴露的钱包，休眠钱包治理仍是难题。</li><li>历史上每10亿美元ETF流量对应比特币约3.6%、以太坊约9.6%的价格变动，解释力分别为46%和25%。</li><li>以太坊以往重大升级从未少于两个季度，花旗认为2027年上半年后量子升级目标具有挑战。</li><li>代币化需求预计集中于国债支持及货币市场产品，量子风险可能拖慢上半年机构采用。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_花旗_全球_其他_数字资产视点：2027年展望——从应用乐观转向量子风险.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="全球" data-search="大宗商品策略：铜12月展望——短期谨慎，增长情绪转向后2027年有望上涨 花旗对铜价短期保持谨慎，认为宏观波动、年末低流动性、关税双向风险及周期需求疲弱限制反弹；若美联储转向、增长预期改善或美国关税带来催化，2027年仍有上行空间。基准情景铜价为1.3万美元/吨，供需大致平衡并出现约6.2万吨缺口，能源转型仍是中长期支撑，矿山复产和刚果（金）供应则带来不确定性。报告提醒，数据中心直接耗铜仅占年消费约2%至3%，铜与AI股票的高相关性更多反映共同宏观驱动，不能替代实物需求验证。 花旗" data-theme="商品">
+<div class="report-top"><span class="report-no">09</span><div class="chips"><span class="chip theme">商品</span><span class="chip">全球</span></div></div>
+<h3>大宗商品策略：铜12月展望——短期谨慎，增长情绪转向后2027年有望上涨</h3>
+<div class="meta"><span>花旗</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">花旗对铜价短期保持谨慎，认为宏观波动、年末低流动性、关税双向风险及周期需求疲弱限制反弹；若美联储转向、增长预期改善或美国关税带来催化，2027年仍有上行空间。基准情景铜价为1.3万美元/吨，供需大致平衡并出现约6.2万吨缺口，能源转型仍是中长期支撑，矿山复产和刚果（金）供应则带来不确定性。报告提醒，数据中心直接耗铜仅占年消费约2%至3%，铜与AI股票的高相关性更多反映共同宏观驱动，不能替代实物需求验证。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>2027年基准、牛市和熊市情景的年均铜价分别为13000、15500和11000美元/吨。</li><li>基准情景预计2027年精炼铜产量增长0.7%、消费增长1.9%，供需缺口约6.2万吨。</li><li>矿山供应增长依赖刚果（金）、Grasberg及Cobre Panama等项目的复产或爬坡，延期风险仍高。</li><li>数据中心直接耗铜约占年消费2%至3%，电气化才是更广泛的结构性需求来源。</li><li>短期下行风险包括股票和AI情绪走弱、高利率、美国阴极铜关税缺位及中国需求压力。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_花旗_全球_商品_大宗商品策略：铜12月展望——短期谨慎，增长情绪转向后2027年有望上涨.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="其他" data-search="台湾经济：政策利率紧缩周期终于开启 花旗将台湾央行加息12.5个基点至2.125%视为紧缩周期起点，而非一次性调整，理由是通胀扩散、AI相关融资需求和强劲增长。基准情形为2027年6月、12月再各加12.5个基点，年底重贴现率2.375%；若台电3月上调民生电价，加息可能提前。AI订单与非科技行业外溢支撑2027年GDP增长8.6%、CPI上涨2.3%的预测，但美国出口管制、融资成本与外资流出仍构成风险，6至12个月美元兑台币预测维持31.5。 花旗" data-theme="其他">
+<div class="report-top"><span class="report-no">10</span><div class="chips"><span class="chip theme">其他</span><span class="chip">其他</span></div></div>
+<h3>台湾经济：政策利率紧缩周期终于开启</h3>
+<div class="meta"><span>花旗</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">花旗将台湾央行加息12.5个基点至2.125%视为紧缩周期起点，而非一次性调整，理由是通胀扩散、AI相关融资需求和强劲增长。基准情形为2027年6月、12月再各加12.5个基点，年底重贴现率2.375%；若台电3月上调民生电价，加息可能提前。AI订单与非科技行业外溢支撑2027年GDP增长8.6%、CPI上涨2.3%的预测，但美国出口管制、融资成本与外资流出仍构成风险，6至12个月美元兑台币预测维持31.5。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>政策利率已上调12.5个基点至2.125%，花旗预计2027年底重贴现率达到2.375%。</li><li>花旗预测台湾2027年GDP增长8.6%，高于央行的7.08%和主计总处的6.51%。</li><li>2027年CPI涨幅预测为2.3%，服务通胀和薪资成本使风险偏向上行。</li><li>央行同时放宽住房信用管制，取消第二套房70%贷款成数上限，并将其他房贷上限由30%放宽至40%。</li><li>美元兑台币6至12个月预测维持31.5，台币偏弱主要受外资流出驱动。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_花旗_其他_其他_台湾经济：政策利率紧缩周期终于开启.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="全球" data-search="全球研究综述：Anthropic前景展望 这份花旗全球研究综述以Anthropic及企业AI为主线，同时汇总欧洲资金使用、美联储、媒体资产、商品量化和印度市场观点。花旗首次覆盖Anthropic并给予买入、目标价185美元，将2031年企业AI机会估为60万亿美元，但承认前沿智能竞争格局未定。其他观点包括欧洲经营现金流有望创高位而资金主要转向并购，以及美联储可能在1月再加息25个基点后于2027年三次降息。内容跨地区、跨资产，主要风险是AI商业化、利率路径与个别交易假设偏离预期。 花旗" data-theme="美股">
+<div class="report-top"><span class="report-no">11</span><div class="chips"><span class="chip theme">美股</span><span class="chip">全球</span></div></div>
+<h3>全球研究综述：Anthropic前景展望</h3>
+<div class="meta"><span>花旗</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">这份花旗全球研究综述以Anthropic及企业AI为主线，同时汇总欧洲资金使用、美联储、媒体资产、商品量化和印度市场观点。花旗首次覆盖Anthropic并给予买入、目标价185美元，将2031年企业AI机会估为60万亿美元，但承认前沿智能竞争格局未定。其他观点包括欧洲经营现金流有望创高位而资金主要转向并购，以及美联储可能在1月再加息25个基点后于2027年三次降息。内容跨地区、跨资产，主要风险是AI商业化、利率路径与个别交易假设偏离预期。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>Anthropic获首次覆盖买入评级和185美元目标价，企业AI的2031年潜在机会估为60万亿美元。</li><li>欧洲公司现金流主要转向并购，未来资金分配还涉及资本开支、分红与回购。</li><li>花旗美国经济基准情形为1月再加息25个基点，随后进行三次25个基点降息。</li><li>Netflix被报道为美国、加拿大2030和2034年世界杯版权支付35亿至40亿美元。</li><li>印度FY28增长预计仍高于7%，2027年12月NIFTY目标为28000点。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_花旗_全球_美股_全球研究综述：Anthropic前景展望.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="全球" data-search="全球利率策略：2027年利率展望 花旗的2027年全球利率展望以上半年谨慎、下半年转向为主轴。美国通胀黏性与偏鹰美联储可能在年初继续施压并令曲线趋平，随后加息周期结束、同比通胀基数改善，为5至10年期国债多头创造窗口。欧洲方面预计德债收益率偏上行、英债下半年跑赢；日债年初仍面临加息与财年未实现损失处置带来的卖压，但10年期收益率持续高于3%的可能性有限。风险在于通胀再超预期、央行过度紧缩及财政与政治事件改变供给和利差。 花旗" data-theme="美债">
+<div class="report-top"><span class="report-no">12</span><div class="chips"><span class="chip theme">美债</span><span class="chip">全球</span></div></div>
+<h3>全球利率策略：2027年利率展望</h3>
+<div class="meta"><span>花旗</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">花旗的2027年全球利率展望以上半年谨慎、下半年转向为主轴。美国通胀黏性与偏鹰美联储可能在年初继续施压并令曲线趋平，随后加息周期结束、同比通胀基数改善，为5至10年期国债多头创造窗口。欧洲方面预计德债收益率偏上行、英债下半年跑赢；日债年初仍面临加息与财年未实现损失处置带来的卖压，但10年期收益率持续高于3%的可能性有限。风险在于通胀再超预期、央行过度紧缩及财政与政治事件改变供给和利差。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>美国核心CPI近三个月月均环比约0.3%，花旗预计美联储1月加息并在3月维持鹰派指引。</li><li>花旗预计2027年四季度10年期德债收益率为3.45%，高于彭博一致预期的3.13%。</li><li>10年期英债2027年四季度预测为4.75%，低于一致预期的4.95%，强势更可能出现在下半年。</li><li>日本政策终端利率预测为2%，10年期日债收益率预计不会持续高于3%。</li><li>日债配置方面，花旗偏好具有较高收益率和潜在养老金需求的15年期板块。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_花旗_全球_美债_全球利率策略：2027年利率展望.pdf</span></div>
+</article>
+<article class="report-card" data-institution="美银" data-region="全球" data-search="2027年技术面展望：逐季应对 美银以价格结构、动量、跨资产关系和历史周期构建2027年技术面框架，认为信号冲突且风险状况恶化，适合按季度进行战术交易而非坚持单一全年方向。基准观点为美元偏强、美国国债收益率上半年上行、油价维持较宽区间、标普500仍有下行压力，但部分长期趋势接近拐点。报告同时提示传统对冲可能失效，强调止损与风险预算。由于技术形态和历史类比并非确定预测，主要风险是市场状态切换、拥挤情绪和跨资产相关性突变。 美银" data-theme="量化主题">
+<div class="report-top"><span class="report-no">13</span><div class="chips"><span class="chip theme">量化主题</span><span class="chip">全球</span></div></div>
+<h3>2027年技术面展望：逐季应对</h3>
+<div class="meta"><span>美银</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">美银以价格结构、动量、跨资产关系和历史周期构建2027年技术面框架，认为信号冲突且风险状况恶化，适合按季度进行战术交易而非坚持单一全年方向。基准观点为美元偏强、美国国债收益率上半年上行、油价维持较宽区间、标普500仍有下行压力，但部分长期趋势接近拐点。报告同时提示传统对冲可能失效，强调止损与风险预算。由于技术形态和历史类比并非确定预测，主要风险是市场状态切换、拥挤情绪和跨资产相关性突变。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>标普500一季度偏空、二季度反弹、三季度偏空、四季度偏多；关键支撑包括6618至6740点和6317点。</li><li>美国2年期和10年期收益率2027年上半年目标区间分别为5.26%至5.50%和约5.60%。</li><li>美元指数若月收盘突破106.72，技术面目标依次看向110.18、114.78及潜在的120。</li><li>布伦特基准区间为70至110美元/桶；跌破70美元可能进一步看向50美元。</li><li>黄金2027年上半年可能回调至3250至3135美元/盎司，再观察持久底部和美元见顶信号。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_美银_全球_量化主题_2027年技术面展望：逐季应对.pdf</span></div>
+</article>
+<article class="report-card" data-institution="摩根大通" data-region="全球" data-search="金属周报：黄金的全清信号是什么 摩根大通认为2027年贵金属仍主要由利率驱动，能源、通胀和美联储加息曾阻碍但未终结黄金牛市。真正的全清信号是1Y1Y OIS与联邦基金利率利差走向倒挂，历史上黄金在倒挂前一个月及之后两个月曾上涨。基准路径为2027年中重回4000美元/盎司上方、四季度4500美元，但经济学家预计到2028年上半年才降息。年末指数再平衡和ETF流入提供支撑，央行购金放缓、能源再涨价及更深回调是主要风险。 摩根大通" data-theme="商品">
+<div class="report-top"><span class="report-no">14</span><div class="chips"><span class="chip theme">商品</span><span class="chip">全球</span></div></div>
+<h3>金属周报：黄金的全清信号是什么</h3>
+<div class="meta"><span>摩根大通</span><span>2026-12-17</span><span>PDF日期</span></div>
+<p class="summary">摩根大通认为2027年贵金属仍主要由利率驱动，能源、通胀和美联储加息曾阻碍但未终结黄金牛市。真正的全清信号是1Y1Y OIS与联邦基金利率利差走向倒挂，历史上黄金在倒挂前一个月及之后两个月曾上涨。基准路径为2027年中重回4000美元/盎司上方、四季度4500美元，但经济学家预计到2028年上半年才降息。年末指数再平衡和ETF流入提供支撑，央行购金放缓、能源再涨价及更深回调是主要风险。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>过去两轮周期中，黄金在利差倒挂前一个月上涨4%和10%，倒挂后两个月再涨5%和6%。</li><li>12月前两周全球黄金ETF持仓流入约24吨，尽管美元继续走强。</li><li>澳大利亚央行自9月底以来出售约36吨黄金、接近其持仓一半，但报告视其为个别再平衡行为。</li><li>2027年全球央行净购金预计约750吨，低于2026年预测的935吨。</li><li>黄金预计在2027年中回到4000美元/盎司上方，并在四季度达到4500美元。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-17_摩根大通_全球_商品_金属周报：黄金的全清信号是什么.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="中国内地" data-search="大中华电力公用事业、可再生能源与燃气分销：煤价上涨、光伏需求疲弱与用气增加，2027年四大买入思路 花旗认为，大中华区公用事业内部继续分化：寒潮推升燃煤需求与煤价，火电燃料成本承压；光伏下游采购疲弱、年末抢装缺位；城燃带动天然气周消费同比增长。报告将2027年选股集中于中广核电力、龙源电力、新奥天然气和粤海投资，分别对应电价、风电利用率、直销气利润与高股息逻辑。主要风险是煤价冬季继续上涨、光伏库存高企及燃气相对替代能源经济性不足。 花旗" data-theme="其他">
+<div class="report-top"><span class="report-no">15</span><div class="chips"><span class="chip theme">其他</span><span class="chip">中国内地</span></div></div>
+<h3>大中华电力公用事业、可再生能源与燃气分销：煤价上涨、光伏需求疲弱与用气增加，2027年四大买入思路</h3>
+<div class="meta"><span>花旗</span><span>2026-12-16</span><span>PDF日期</span></div>
+<p class="summary">花旗认为，大中华区公用事业内部继续分化：寒潮推升燃煤需求与煤价，火电燃料成本承压；光伏下游采购疲弱、年末抢装缺位；城燃带动天然气周消费同比增长。报告将2027年选股集中于中广核电力、龙源电力、新奥天然气和粤海投资，分别对应电价、风电利用率、直销气利润与高股息逻辑。主要风险是煤价冬季继续上涨、光伏库存高企及燃气相对替代能源经济性不足。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>秦皇岛5500大卡动力煤现货价为1039元/吨，周环比上涨2.0%、同比上涨41.9%。</li><li>秦皇岛港煤炭库存周环比下降10.7%至557万吨，火电企业单位燃料成本面临压力。</li><li>多晶硅、硅片和光伏玻璃价格周环比均约跌1%，组件12月计划产量环比下降4.9%。</li><li>12月5日至11日天然气消费同比增长3.5%至97.8亿立方米，但年内累计消费同比下降1.3%。</li><li>花旗预计新奥天然气2027年上游直销气利润同比增长超过30%，并偏好中广核电力、龙源电力和粤海投资。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-16_花旗_中国内地_其他_大中华电力公用事业、可再生能源与燃气分销：煤价上涨、光伏需求疲弱与用气增加，2027年四大买入思路.pdf</span></div>
+</article>
+<article class="report-card" data-institution="花旗" data-region="中国内地" data-search="中国材料：2026年实地需求监测系列第141期——动力煤产量与库存 花旗以100家样本煤矿高频数据跟踪中国动力煤供给。12月10日至16日产量为1197.7万吨，环比持平、同比下降3%；产能利用率88.7%，环比提高0.2个百分点但同比下降1.6个百分点。16日矿端库存314.6万吨，环比及同比均持平，显示短期供应与库存未出现明显单边变化。山西、陕西和内蒙古表现分化，区域产量与利用率增减不一。该报告偏数据监测，不给出价格或股票预测，后续风险在于样本代表性及高频数据波动。 花旗" data-theme="商品">
+<div class="report-top"><span class="report-no">16</span><div class="chips"><span class="chip theme">商品</span><span class="chip">中国内地</span></div></div>
+<h3>中国材料：2026年实地需求监测系列第141期——动力煤产量与库存</h3>
+<div class="meta"><span>花旗</span><span>2026-12-16</span><span>PDF日期</span></div>
+<p class="summary">花旗以100家样本煤矿高频数据跟踪中国动力煤供给。12月10日至16日产量为1197.7万吨，环比持平、同比下降3%；产能利用率88.7%，环比提高0.2个百分点但同比下降1.6个百分点。16日矿端库存314.6万吨，环比及同比均持平，显示短期供应与库存未出现明显单边变化。山西、陕西和内蒙古表现分化，区域产量与利用率增减不一。该报告偏数据监测，不给出价格或股票预测，后续风险在于样本代表性及高频数据波动。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>样本周产量1197.7万吨，环比持平，日历口径同比下降3%，农历口径下降2.9%。</li><li>山西、陕西和内蒙古样本周产量分别为280.7万、358.9万和558.1万吨。</li><li>整体产能利用率为88.7%，环比上升0.2个百分点，同比下降1.6个百分点。</li><li>截至12月16日样本煤矿库存合计314.6万吨，环比、同比均持平。</li><li>报告仅覆盖100家样本矿山，数据适合跟踪短期变化，不等同于全国完整供需平衡。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-16_花旗_中国内地_商品_中国材料：2026年实地需求监测系列第141期——动力煤产量与库存.pdf</span></div>
+</article>
+<article class="report-card" data-institution="美银" data-region="全球" data-search="全球能源周报：石油是在捣乱还是送礼 美银认为全球原油和成品油市场经历九个月紧张后正转向宽松，中东出口恢复、炼厂开工和库存重建压制价格，同时利率与增长风险削弱需求预期。2027年布伦特基准均价约80美元/桶，并预计油市回到约150万桶/日过剩。重质含硫原油供应增加而美国页岩轻油增速放缓，报告偏好布伦特相对迪拜、低硫燃料油相对高硫燃料油。尽管油波动率已下降，低库存、炼厂扰动和美伊局势仍可能带来双向冲击，建议关注2027年6月期权。 美银" data-theme="商品">
+<div class="report-top"><span class="report-no">17</span><div class="chips"><span class="chip theme">商品</span><span class="chip">全球</span></div></div>
+<h3>全球能源周报：石油是在捣乱还是送礼</h3>
+<div class="meta"><span>美银</span><span>2026-12-16</span><span>PDF日期</span></div>
+<p class="summary">美银认为全球原油和成品油市场经历九个月紧张后正转向宽松，中东出口恢复、炼厂开工和库存重建压制价格，同时利率与增长风险削弱需求预期。2027年布伦特基准均价约80美元/桶，并预计油市回到约150万桶/日过剩。重质含硫原油供应增加而美国页岩轻油增速放缓，报告偏好布伦特相对迪拜、低硫燃料油相对高硫燃料油。尽管油波动率已下降，低库存、炼厂扰动和美伊局势仍可能带来双向冲击，建议关注2027年6月期权。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>近月布伦特已回落至83美元/桶，ICE柴油裂解价差由9月90美元峰值下降50%至44美元。</li><li>2027年布伦特和WTI全年均价预测分别约80和74美元/桶，2028年分别约80和70美元。</li><li>沙特2026年10月原油出口达到1060万桶/日，中东重质含硫原油供应正在恢复。</li><li>油VIX过去两个月由60降至40，进一步降至30至35仍有可能，但地缘风险支持保留波动率敞口。</li><li>2027年全球油市预计约150万桶/日过剩，非OPEC供应约增150万桶/日。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-16_美银_全球_商品_全球能源周报：石油是在捣乱还是送礼.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="全球" data-search="大宗商品：能源通道——霍尔木兹冲击后能源投资流向何方 高盛认为霍尔木兹冲击将强化2022年开始的全球能源投资上行周期，更重要的是改变资本流向：绕行管道与LNG设施解决空间错配，战略储备平滑时间错配，电气化提升能源主权。到2028年底，绕开霍尔木兹的石油管道能力预计达到战前海湾出口量的80%；到2031年LNG出口供应预计增长60%，美国天然气管道到2032年年均增长5%至10%。这有利于中游、液化与再气化及深水油服公司，并可能推动欧美亚气价趋同。风险在于地缘壁垒快速消退、长期价格激励不足及储能建设低于计划。 高盛" data-theme="商品">
+<div class="report-top"><span class="report-no">18</span><div class="chips"><span class="chip theme">商品</span><span class="chip">全球</span></div></div>
+<h3>大宗商品：能源通道——霍尔木兹冲击后能源投资流向何方</h3>
+<div class="meta"><span>高盛</span><span>2026-12-15</span><span>PDF日期</span></div>
+<p class="summary">高盛认为霍尔木兹冲击将强化2022年开始的全球能源投资上行周期，更重要的是改变资本流向：绕行管道与LNG设施解决空间错配，战略储备平滑时间错配，电气化提升能源主权。到2028年底，绕开霍尔木兹的石油管道能力预计达到战前海湾出口量的80%；到2031年LNG出口供应预计增长60%，美国天然气管道到2032年年均增长5%至10%。这有利于中游、液化与再气化及深水油服公司，并可能推动欧美亚气价趋同。风险在于地缘壁垒快速消退、长期价格激励不足及储能建设低于计划。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>2022年能源危机后的五年中，全球实际能源投资预计累计增长超过40%。</li><li>全球已宣布的新增石油储存能力超过7亿桶，约相当于全球库存的6%，实际建设存在下修风险。</li><li>高盛看好天然气管道、液化和再气化相关标的，包括WMB、GTT和EE。</li><li>深水石油资本开支周期加速，报告列示VLLP和SBMO等潜在受益公司。</li><li>若卡塔尔供应约束缓解，欧洲和亚洲气价预计下降、美国气价上升，区域价格逐步趋同。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-15_高盛_全球_商品_大宗商品：能源通道——霍尔木兹冲击后能源投资流向何方.pdf</span></div>
+</article>
+<article class="report-card" data-institution="野村" data-region="日本" data-search="核电供应链更新：重启相关板块有望持续受益 野村预计，日本AI数据中心和半导体工厂带来的用电增长，叠加老旧火电退役，将支持核电在新一轮战略能源规划中的地位。安全工程延误使重启速度慢于此前预期，报告仅预计到2030年再有两座机组重启，但核电站新建、扩建和重启仍可让工程、建筑、设备、电网及电炉钢产业链逐步受益。下一代机组可能围绕SRZ-1200和BWRX-300等技术。风险包括监管审查、项目延误、政策支持和建设周期低于预期。 野村" data-theme="其他">
+<div class="report-top"><span class="report-no">19</span><div class="chips"><span class="chip theme">其他</span><span class="chip">日本</span></div></div>
+<h3>核电供应链更新：重启相关板块有望持续受益</h3>
+<div class="meta"><span>野村</span><span>2026-12-15</span><span>PDF日期</span></div>
+<p class="summary">野村预计，日本AI数据中心和半导体工厂带来的用电增长，叠加老旧火电退役，将支持核电在新一轮战略能源规划中的地位。安全工程延误使重启速度慢于此前预期，报告仅预计到2030年再有两座机组重启，但核电站新建、扩建和重启仍可让工程、建筑、设备、电网及电炉钢产业链逐步受益。下一代机组可能围绕SRZ-1200和BWRX-300等技术。风险包括监管审查、项目延误、政策支持和建设周期低于预期。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>截至2026年12月日本已有15座反应堆重启，2025年6月以来仅新增柏崎刈羽6号机组。</li><li>政府讨论到2040年代替换约2至5座反应堆，到2050年代累计约11至14座。</li><li>关西电力和鹿岛分别被视为核电利用小时与安全工程相关的机会。</li><li>三菱重工、日立和东洋炭素分别对应新型轻水堆、小型模块化反应堆及高温气冷堆材料。</li><li>滨冈3、4号机组审查申请撤回及数据造假事件显示监管和执行风险仍高。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-15_野村_日本_其他_核电供应链更新：重启相关板块有望持续受益.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="美国" data-search="美国工程与建筑：2027年展望——估值重置，盈利持续性成焦点 高盛认为美国工程与建筑板块估值已从纪录高位回落至接近历史均值，2027年的核心不再是单纯估值修复，而是盈利能否持续。报告预计美国数据中心建设支出2027和2028年均增长约25%，在建项目几乎覆盖2027年预测并支撑逾半2028年预测，但2029至2030年能见度不足。偏好AECOM和上调至买入的Primoris，因现金流和太阳能业务执行具有个体催化。数据中心外需求偏弱、公共建设实际增长持平至下降，许可和融资条件是主要风险。 高盛" data-theme="美股">
+<div class="report-top"><span class="report-no">20</span><div class="chips"><span class="chip theme">美股</span><span class="chip">美国</span></div></div>
+<h3>美国工程与建筑：2027年展望——估值重置，盈利持续性成焦点</h3>
+<div class="meta"><span>高盛</span><span>2026-12-14</span><span>PDF日期</span></div>
+<p class="summary">高盛认为美国工程与建筑板块估值已从纪录高位回落至接近历史均值，2027年的核心不再是单纯估值修复，而是盈利能否持续。报告预计美国数据中心建设支出2027和2028年均增长约25%，在建项目几乎覆盖2027年预测并支撑逾半2028年预测，但2029至2030年能见度不足。偏好AECOM和上调至买入的Primoris，因现金流和太阳能业务执行具有个体催化。数据中心外需求偏弱、公共建设实际增长持平至下降，许可和融资条件是主要风险。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>覆盖股票年内平均下跌约6%，但年初以来未来12个月EBITDA预期上调约22%。</li><li>板块平均EV/未来12个月EBITDA为9.2倍，低于10年平均9.7倍。</li><li>数据中心之外的私人非住宅和电力建设在2027年预计仅增长约2%，公共建设实际增速持平至下降。</li><li>AECOM的FY27分部经营利润率指引为17.6%，FY28目标为18.6%以上。</li><li>Primoris由中性上调至买入，理由是太阳能利润率执行改善、内生增长能见度提高且估值回落。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-14_高盛_美国_美股_美国工程与建筑：2027年展望——估值重置，盈利持续性成焦点.pdf</span></div>
+</article>
+<article class="report-card" data-institution="野村" data-region="美国" data-search="美国经济洞察：2027年AI投资仍将强劲，但中期前景更不明朗 野村预计美国AI投资2027年仍强劲但增速较2026年放缓，超大规模云厂商既有承诺、算力需求和已开工数据中心构成支撑。名义AI资本开支增量预计由2026年的约4000亿美元降至2027年的约3000亿美元，对实际GDP增长的总贡献由1.1个百分点降至0.7个百分点，进口调整后为0.4个百分点。中小型运营商融资压力、许可限制、模型监管与出口管制是下行风险，但设备短缺和项目迁移可能使总投资保持韧性，中期收入兑现仍是关键。 野村" data-theme="其他">
+<div class="report-top"><span class="report-no">21</span><div class="chips"><span class="chip theme">其他</span><span class="chip">美国</span></div></div>
+<h3>美国经济洞察：2027年AI投资仍将强劲，但中期前景更不明朗</h3>
+<div class="meta"><span>野村</span><span>2026-12-14</span><span>PDF日期</span></div>
+<p class="summary">野村预计美国AI投资2027年仍强劲但增速较2026年放缓，超大规模云厂商既有承诺、算力需求和已开工数据中心构成支撑。名义AI资本开支增量预计由2026年的约4000亿美元降至2027年的约3000亿美元，对实际GDP增长的总贡献由1.1个百分点降至0.7个百分点，进口调整后为0.4个百分点。中小型运营商融资压力、许可限制、模型监管与出口管制是下行风险，但设备短缺和项目迁移可能使总投资保持韧性，中期收入兑现仍是关键。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>亚马逊、Meta、Alphabet、微软和甲骨文的未来采购承诺及未开始租赁合计约3万亿美元。</li><li>五家超大规模云厂商资本开支仍主要由经营现金流支持，小型数据中心运营商的融资压力更突出。</li><li>除甲骨文外，主要云厂商5年期CDS利差总体稳定，报告将其视为财务韧性的一个观察指标。</li><li>GPU租金仍在上涨，云厂商对新增算力需求保持积极表述，支持近期投资。</li><li>2027年AI投资对实际GDP增长的进口调整后贡献预计为0.4个百分点，低于2026年的0.5个百分点。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-14_野村_美国_其他_美国经济洞察：2027年AI投资仍将强劲，但中期前景更不明朗.pdf</span></div>
+</article>
+<article class="report-card" data-institution="美银" data-region="全球" data-search="全球股票波动率洞察：2026年留给2027年的经验 美银从2026年全球股票波动率中提炼2027年经验：AI繁荣仍有延续空间，但资产泡沫、信用裂缝、杠杆ETF与传统对冲失效需要更分散的保护和融资来源。纳斯达克100指数被视为AI风险集中载体，2027年可能与标普500进一步分化；历史动量路径提示约30%的纳指回撤并非异常。超低个股相关性使指数波动取决于下一轮热点出现在哪里，欧洲银行凸性、欧盟股息及印度看涨期权被列为相对价值方向。风险在于AI资本开支持续性、波动供给和跨资产反射性。 美银" data-theme="衍生品">
+<div class="report-top"><span class="report-no">22</span><div class="chips"><span class="chip theme">衍生品</span><span class="chip">全球</span></div></div>
+<h3>全球股票波动率洞察：2026年留给2027年的经验</h3>
+<div class="meta"><span>美银</span><span>2026-12-14</span><span>PDF日期</span></div>
+<p class="summary">美银从2026年全球股票波动率中提炼2027年经验：AI繁荣仍有延续空间，但资产泡沫、信用裂缝、杠杆ETF与传统对冲失效需要更分散的保护和融资来源。纳斯达克100指数被视为AI风险集中载体，2027年可能与标普500进一步分化；历史动量路径提示约30%的纳指回撤并非异常。超低个股相关性使指数波动取决于下一轮热点出现在哪里，欧洲银行凸性、欧盟股息及印度看涨期权被列为相对价值方向。风险在于AI资本开支持续性、波动供给和跨资产反射性。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>报告列出14项以上经验，包括AI繁荣、动量回撤、信用对冲、杠杆ETF和收入策略的波动供给。</li><li>截至报告期，标普500三个月隐含和已实现波动率分别为20.2和20.8，五周变化为正。</li><li>纳斯达克综合指数在大模型发布后的走势与上世纪90年代互联网周期相似，但美银未将类比当作确定预测。</li><li>AI信用裂缝在2026年出现，报告认为2027年用信用对冲被低估的股票风险仍重要。</li><li>欧洲是2026年的反AI交易，2027年关注银行凸性和欧盟股息；印度看涨期权被视为低位布局工具。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-14_美银_全球_衍生品_全球股票波动率洞察：2026年留给2027年的经验.pdf</span></div>
+</article>
+<article class="report-card" data-institution="美银" data-region="中国内地" data-search="中国金属需求增长的选择正在收窄 美银认为，中国金属需求增长的可选驱动正在收窄：人均收入进入钢材消费趋于平台的阶段，地产新开工大幅下降，钢材支撑转向机械，铜铝则更依赖电网投资。2025年地产相关钢材用量估计1.08亿吨，较2020年的4.81亿吨显著下降；今年电网资本开支放缓也削弱铜铝支撑。出口贸易防御升级使依靠海外吸收金属及含金属产品更难持续。报告建议关注国内消费再平衡，而非仅依赖出口，风险在于内需修复、贸易限制和电网投资路径偏离。 美银" data-theme="商品">
+<div class="report-top"><span class="report-no">23</span><div class="chips"><span class="chip theme">商品</span><span class="chip">中国内地</span></div></div>
+<h3>中国金属需求增长的选择正在收窄</h3>
+<div class="meta"><span>美银</span><span>2026-12-14</span><span>PDF日期</span></div>
+<p class="summary">美银认为，中国金属需求增长的可选驱动正在收窄：人均收入进入钢材消费趋于平台的阶段，地产新开工大幅下降，钢材支撑转向机械，铜铝则更依赖电网投资。2025年地产相关钢材用量估计1.08亿吨，较2020年的4.81亿吨显著下降；今年电网资本开支放缓也削弱铜铝支撑。出口贸易防御升级使依靠海外吸收金属及含金属产品更难持续。报告建议关注国内消费再平衡，而非仅依赖出口，风险在于内需修复、贸易限制和电网投资路径偏离。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>中国实际人均GDP约2.2万美元，处于钢材人均消费往往进入平台的2万至3万美元区间。</li><li>中国人均钢材使用量2020年约在726千克见顶，此后一直低于该水平。</li><li>地产相关钢材用量估计由2020年的4.81亿吨降至2025年的1.08亿吨。</li><li>净出口约贡献2025年中国GDP增长的三分之一，以及2026年三季度约四分之一。</li><li>铜铝需求比钢材更分散，但近年受到电网投资支持，当前资本开支放缓已转为拖累。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-14_美银_中国内地_商品_中国金属需求增长的选择正在收窄.pdf</span></div>
+</article>
+<article class="report-card" data-institution="高盛" data-region="其他" data-search="澳大利亚大宗商品：散货、基本金属、稀土与钢铁覆盖总结及价格情景 高盛汇总澳大利亚矿业、煤炭、稀土和钢铁覆盖公司的评级、估值及商品价格情景，核心不是单一宏观判断，而是用统一预测比较盈利与自由现金流敏感性。报告给予BHP、RIO、Champion Iron、Iluka、Lynas和BlueScope买入，给予Fortescue与New Hope卖出。基准商品预测覆盖铁矿、煤炭、铜铝、锂和稀土，并列示现货价格与汇率不变情景下的EBITDA、现金流和估值差异。主要风险是商品价格、实现价格、汇率、成本及项目执行偏离假设。 高盛" data-theme="商品">
+<div class="report-top"><span class="report-no">24</span><div class="chips"><span class="chip theme">商品</span><span class="chip">其他</span></div></div>
+<h3>澳大利亚大宗商品：散货、基本金属、稀土与钢铁覆盖总结及价格情景</h3>
+<div class="meta"><span>高盛</span><span>2026-12-11</span><span>PDF日期</span></div>
+<p class="summary">高盛汇总澳大利亚矿业、煤炭、稀土和钢铁覆盖公司的评级、估值及商品价格情景，核心不是单一宏观判断，而是用统一预测比较盈利与自由现金流敏感性。报告给予BHP、RIO、Champion Iron、Iluka、Lynas和BlueScope买入，给予Fortescue与New Hope卖出。基准商品预测覆盖铁矿、煤炭、铜铝、锂和稀土，并列示现货价格与汇率不变情景下的EBITDA、现金流和估值差异。主要风险是商品价格、实现价格、汇率、成本及项目执行偏离假设。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>BHP和RIO均为买入，目标价分别为64.1澳元和169.9澳元，对应报告所列上行空间14%和16%。</li><li>Fortescue与New Hope均为卖出，报告所列目标价对应下行空间分别为12%和25%。</li><li>Champion Iron、Iluka和Lynas目标价对应上行空间分别为51%、43%和26%，但现金流敏感性差异较大。</li><li>2027年基准预测包括61%品位铁矿93美元/吨、铜6.17美元/磅和碳酸锂18944美元/吨。</li><li>报告明确提示，表内商品价格反映公司模型，不一定包含商品团队最新预测更新。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-11_高盛_其他_商品_澳大利亚大宗商品：散货、基本金属、稀土与钢铁覆盖总结及价格情景.pdf</span></div>
+</article>
+<article class="report-card" data-institution="野村" data-region="日本" data-search="日本航运：拥抱航运新常态，能源运输船高运价持续，首选商船三井 野村上调日本三家航运公司的盈利预测与目标价，并将商船三井列为首选，原因是能源运输船敞口较高。报告预计集装箱运价在淡季和港口拥堵缓解后趋向正常，但2027年下半年新船交付未必显著压低运价，因为港口能力仍限制有效供给。无论中东局势是否缓和，能源采购多元化、运输距离拉长及补库存均可能支撑油轮和化学品船高运价。风险在于美国消费、港口瓶颈、航线恢复和合同续签价格不及预期。 野村" data-theme="其他">
+<div class="report-top"><span class="report-no">25</span><div class="chips"><span class="chip theme">其他</span><span class="chip">日本</span></div></div>
+<h3>日本航运：拥抱航运新常态，能源运输船高运价持续，首选商船三井</h3>
+<div class="meta"><span>野村</span><span>2026-12-11</span><span>PDF日期</span></div>
+<p class="summary">野村上调日本三家航运公司的盈利预测与目标价，并将商船三井列为首选，原因是能源运输船敞口较高。报告预计集装箱运价在淡季和港口拥堵缓解后趋向正常，但2027年下半年新船交付未必显著压低运价，因为港口能力仍限制有效供给。无论中东局势是否缓和，能源采购多元化、运输距离拉长及补库存均可能支撑油轮和化学品船高运价。风险在于美国消费、港口瓶颈、航线恢复和合同续签价格不及预期。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>日本邮船、商船三井和川崎汽船目标价分别上调至9100、11000和3500日元。</li><li>三家公司的2028年3月财年ROE预测分别为9.6%、10.9%和10.0%。</li><li>商船三井因能源运输船敞口较高被列为首选，VLCC和LPG船续约是盈利上修的重要来源。</li><li>商船三井6艘VLCC和7艘LPG船续约日租金假设由10万美元上调至15万美元。</li><li>2027年下半年集装箱船交付增加可能加剧港口拥堵，因此未必等比例转化为有效运力。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-11_野村_日本_其他_日本航运：拥抱航运新常态，能源运输船高运价持续，首选商船三井.pdf</span></div>
+</article>
+<article class="report-card" data-institution="摩根大通" data-region="全球" data-search="全球固定收益市场周报：2027年展望主题仍在轨道，重建看涨欧元期权结构 摩根大通认为全球固定收益2027年展望主线仍在轨道，但近期债券上涨后对部分欧洲看多结构止盈并重新设定执行价位。美联储和新西兰央行均鹰派加息25个基点，报告预计美联储1月和3月继续加息；对英国央行则预计鹰派按兵不动。美国国债久期保持中性，倾向2s5s趋平及货币市场曲线进一步倒挂；日本对超长端需求偏弱，新建5s30s趋陡。主要风险是通胀、股市尤其科技股波动、央行意外和年末流动性改变利率与期权表现。 摩根大通" data-theme="衍生品">
+<div class="report-top"><span class="report-no">26</span><div class="chips"><span class="chip theme">衍生品</span><span class="chip">全球</span></div></div>
+<h3>全球固定收益市场周报：2027年展望主题仍在轨道，重建看涨欧元期权结构</h3>
+<div class="meta"><span>摩根大通</span><span>2026-12-11</span><span>PDF日期</span></div>
+<p class="summary">摩根大通认为全球固定收益2027年展望主线仍在轨道，但近期债券上涨后对部分欧洲看多结构止盈并重新设定执行价位。美联储和新西兰央行均鹰派加息25个基点，报告预计美联储1月和3月继续加息；对英国央行则预计鹰派按兵不动。美国国债久期保持中性，倾向2s5s趋平及货币市场曲线进一步倒挂；日本对超长端需求偏弱，新建5s30s趋陡。主要风险是通胀、股市尤其科技股波动、央行意外和年末流动性改变利率与期权表现。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>美联储2027年点阵图中位数转向两次加息，八位成员甚至指向三次加息。</li><li>欧洲央行和日本央行在报告发布后的会议上被市场普遍预期各加息25个基点。</li><li>欧洲策略包括重建1Yx1Y EURIBOR接收方价差、10s30s条件牛市趋陡及前端波动率空头。</li><li>美国维持2s5s趋平、2s5s10s腹部变富蝶式，并新增7s10s互换利差曲线趋平。</li><li>日本对5年期日债多头止盈，并新建5s30s趋陡及5s10s20s主体空头。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-11_摩根大通_全球_衍生品_全球固定收益市场周报：2027年展望主题仍在轨道，重建看涨欧元期权结构.pdf</span></div>
+</article>
+<article class="report-card" data-institution="摩根士丹利" data-region="中国内地" data-search="中国股票策略：内需持续疲软，2026年第三季度全球跨国企业对华信心指数小幅下滑 摩根士丹利基于331家全球跨国公司、958个有效数据点测算，2026年三季度对华信心指数由二季度35降至32，反映内需持续疲弱，正面评价占比仍为63%。供应链和多极化影响分项改善，而劳动力与成本明显下滑；11个行业中仅IT和通信服务环比改善。对2027年中国股票指数层面维持中性，预计盈利复苏温和且不均衡、上半年一致预期仍可能下修，偏好A股相对离岸中国股票，并采用结构性成长与优质收益的杠铃配置。 摩根士丹利" data-theme="A股">
+<div class="report-top"><span class="report-no">27</span><div class="chips"><span class="chip theme">A股</span><span class="chip">中国内地</span></div></div>
+<h3>中国股票策略：内需持续疲软，2026年第三季度全球跨国企业对华信心指数小幅下滑</h3>
+<div class="meta"><span>摩根士丹利</span><span>2026-12-10</span><span>PDF日期</span></div>
+<p class="summary">摩根士丹利基于331家全球跨国公司、958个有效数据点测算，2026年三季度对华信心指数由二季度35降至32，反映内需持续疲弱，正面评价占比仍为63%。供应链和多极化影响分项改善，而劳动力与成本明显下滑；11个行业中仅IT和通信服务环比改善。对2027年中国股票指数层面维持中性，预计盈利复苏温和且不均衡、上半年一致预期仍可能下修，偏好A股相对离岸中国股票，并采用结构性成长与优质收益的杠铃配置。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>样本中美国和欧洲跨国公司占基础数据点的66%，指数由35降至32。</li><li>供应链和多极化影响分项分别改善11点和9点，劳动力与成本分项下降12点和6点。</li><li>仅IT和通信服务环比改善，公用事业和能源信心降幅最大。</li><li>欧洲、日本、全球及除日本外亚洲新兴市场均有走弱，美国得分大体稳定。</li><li>成长侧偏好国内AI算力和科技自主可控，收益侧强调优质收入资产，形成选择性杠铃。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-10_摩根士丹利_中国内地_A股_中国股票策略：内需持续疲软，2026年第三季度全球跨国企业对华信心指数小幅下滑.pdf</span></div>
+</article>
+<article class="report-card" data-institution="摩根士丹利" data-region="全球" data-search="石油手册：2027年油价——收敛热情 摩根士丹利预计2027年全球石油液体市场转为约280万桶/日过剩，但仅约100万桶/日进入OECD商业库存，其余流向战略储备、中国及难观察库存。布伦特一季度预测由100美元下调至95美元，仍高于期货曲线，反映中东供应风险；四季度预计75美元，随可见库存增加和紧张溢价消退而回落。需求复苏与海湾供应恢复的相对速度是核心变量，若地缘缓和，2027年末偏高的月差存在下行风险；长期WTI已反映页岩衰减，不建议追空。 摩根士丹利" data-theme="商品">
+<div class="report-top"><span class="report-no">28</span><div class="chips"><span class="chip theme">商品</span><span class="chip">全球</span></div></div>
+<h3>石油手册：2027年油价——收敛热情</h3>
+<div class="meta"><span>摩根士丹利</span><span>2026-12-08</span><span>PDF日期</span></div>
+<p class="summary">摩根士丹利预计2027年全球石油液体市场转为约280万桶/日过剩，但仅约100万桶/日进入OECD商业库存，其余流向战略储备、中国及难观察库存。布伦特一季度预测由100美元下调至95美元，仍高于期货曲线，反映中东供应风险；四季度预计75美元，随可见库存增加和紧张溢价消退而回落。需求复苏与海湾供应恢复的相对速度是核心变量，若地缘缓和，2027年末偏高的月差存在下行风险；长期WTI已反映页岩衰减，不建议追空。</p>
+<details><summary>查看 5 条关键观点</summary><ol><li>2027年总油液体需求预计回升230万桶/日至1.051亿桶/日，仍比2025年低40万桶/日。</li><li>市场过剩主要来自海湾原油供应恢复370万桶/日，以及约100万桶/日天然气液体和GTL增量。</li><li>2027年约2.8百万桶/日过剩中，约2.0百万桶/日进入可观察库存，OECD商业罐约增1.0百万桶/日。</li><li>5年期WTI实际价格约54美元/桶，报告估计这会使近期约25%的油井净现值为负。</li><li>一季度布伦特预测95美元高于86美元期货曲线，而四季度75美元接近76美元远月价格。</li></ol></details>
+<div class="report-footer"><span class="filename">PDF 原文保留在本地</span><span class="filename">2026-12-08_摩根士丹利_全球_商品_石油手册：2027年油价——收敛热情.pdf</span></div>
+</article></section><section class="empty-state" hidden="" id="filter-empty"><h2>没有符合当前筛选条件的报告</h2><p>请调整关键词或重置主题、区域、机构筛选。</p></section>
+<footer>生成时间：2026-12-20T14:58:14+08:00（Asia/Shanghai）<br/>本看板由本地 PDF 整理生成，仅归纳报告观点，不构成投资建议或收益保证。全部样式和交互均内嵌，可离线独立打开。</footer>
+</main>
+<script>
+(function(){
+  const cards=Array.from(document.querySelectorAll('.report-card'));
+  const search=document.getElementById('search'),theme=document.getElementById('theme'),region=document.getElementById('region'),institution=document.getElementById('institution');
+  const empty=document.getElementById('filter-empty'),count=document.getElementById('result-count');
+  function apply(){
+    const q=search.value.trim().toLowerCase();let shown=0;
+    cards.forEach(c=>{const ok=(!theme.value||c.dataset.theme===theme.value)&&(!region.value||c.dataset.region===region.value)&&(!institution.value||c.dataset.institution===institution.value)&&(!q||c.dataset.search.toLowerCase().includes(q));c.hidden=!ok;if(ok)shown++;});
+    count.textContent='显示 '+shown+' / '+cards.length+' 篇';empty.hidden=shown!==0||cards.length===0;
+  }
+  [search,theme,region,institution].forEach(el=>el.addEventListener(el===search?'input':'change',apply));
+  document.getElementById('reset').addEventListener('click',()=>{search.value='';theme.value='';region.value='';institution.value='';apply();});
+  document.querySelectorAll('[data-theme-filter]').forEach(b=>b.addEventListener('click',()=>{theme.value=b.dataset.themeFilter;apply();document.getElementById('reports').scrollIntoView({behavior:'smooth'});}));
+})();
+</script></body></html>
