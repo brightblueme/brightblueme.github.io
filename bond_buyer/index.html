@@ -15,7 +15,7 @@ h1{font-size:28px;margin:0 0 8px}.subtitle,.note{color:var(--muted);font-size:13
 button{align-self:end;border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 18px;cursor:pointer;font-size:14px}button:hover{background:#1d4ed8}
 .multi-select{position:relative}.multi-select-trigger{align-self:auto;width:100%;padding:10px 30px 10px 12px;border:1px solid #cbd5e1;background:white;color:var(--text);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}.multi-select-trigger:hover{background:#f8fafc}.multi-select-trigger:after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg)}.multi-select-menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:100%;max-width:340px;max-height:310px;overflow:auto;padding:6px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0f172a26}.filter .multi-select-option{display:flex;align-items:center;gap:8px;padding:8px;color:var(--text);font-size:13px;margin:0;border-radius:6px;cursor:pointer;white-space:nowrap}.filter .multi-select-option:hover{background:#f1f5f9}.multi-select-option input{margin:0;accent-color:var(--blue);flex:0 0 auto}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}.card,.panel{background:var(--card);border-radius:14px;box-shadow:0 3px 16px #0f172a0a}.card{padding:20px}.card-title{font-size:13px;color:var(--muted);margin-bottom:10px}.card-value{font-size:27px;font-weight:700}.buy{color:var(--buy)}.sell{color:var(--sell)}.neutral{color:var(--blue)}
-.panel{padding:20px;margin-bottom:18px}.panel h2{font-size:17px;margin:0 0 5px}.panel-desc{font-size:12px;color:var(--muted);margin-bottom:18px}.chart-row{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:12px;margin:11px 0;font-size:13px}.chart-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chart-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.panel{padding:20px;margin-bottom:18px}.panel h2{font-size:17px;margin:0 0 5px}.panel-desc{font-size:12px;color:var(--muted);margin-bottom:18px}.chart-row{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:12px;margin:11px 0;font-size:13px}.chart-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chart-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.chart-group{padding:4px 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line)}.chart-group:last-child{border-bottom:0;margin-bottom:0}.chart-group-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 10px;background:#f8fafc;border-radius:8px;font-size:13px}.chart-group-title{font-weight:700}.chart-group-net{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .bar-pair{display:grid;grid-template-columns:1fr 1fr;height:14px;background:#f8fafc;border-radius:3px;overflow:hidden}.bar-left{border-right:1px solid #cbd5e1;display:flex;justify-content:flex-end}.bar-right{display:flex;justify-content:flex-start}.bar-fill{height:100%}.bar-fill.buy-bg{background:var(--buy)}.bar-fill.sell-bg{background:var(--sell)}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:#f8fafc;color:#475569;font-weight:600;position:sticky;top:0}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#f8fafc;z-index:1}td:first-child{background:white;font-weight:600}tbody tr:last-child td{border-bottom:0}.heatmap-cell{min-width:100px;text-align:center;font-weight:600}.empty{text-align:center;color:var(--muted);padding:35px}
 .footer{padding:5px 2px 20px;display:flex;justify-content:space-between;gap:20px}.selection-summary{font-size:13px;color:var(--muted);margin-bottom:15px}
@@ -48,8 +48,8 @@ button{align-self:end;border:0;border-radius:8px;background:var(--blue);color:wh
     <div class="card"><div class="card-title" id="sell-card-title"></div><div class="card-value sell" id="sell-value"></div></div>
   </div>
   <div class="selection-summary" id="selection-summary"></div>
-  <div class="panel"><h2 id="tenor-title"></h2><div class="panel-desc">按所选机构汇总；红色为净买入，绿色为净卖出</div><div id="tenor-chart"></div></div>
-  <div class="panel"><h2 id="institution-title"></h2><div class="panel-desc">按所选期限汇总；红色为净买入，绿色为净卖出</div><div id="institution-chart"></div></div>
+  <div class="panel"><h2 id="tenor-title"></h2><div class="panel-desc">按“债券分类 × 机构”分组，每组独立展示所选期限；红色为净买入，绿色为净卖出</div><div id="tenor-chart"></div></div>
+  <div class="panel"><h2 id="institution-title"></h2><div class="panel-desc">每家机构单独一行，合并该机构下所选债券分类和期限；红色为净买入，绿色为净卖出</div><div id="institution-chart"></div></div>
   <div class="panel"><h2 id="matrix-title"></h2><div class="panel-desc">单元格颜色深浅表示净买入或净卖出的相对规模</div><div class="table-wrap" id="matrix"></div></div>
   <div class="panel"><h2 id="comparison-title"></h2><div class="panel-desc" id="comparison-desc"></div><div class="table-wrap" id="period-comparison"></div></div>
   <div class="footer"><div class="note">口径：日度为当日净买入，周度按自然周汇总，月度按自然月汇总，年度为最后一个可得交易日的年初至今累计值；正值为净买入，负值为净卖出。<br>利率债 = 国债 + 地方政府债 + 政策性金融债；“信用债”分类仅基金公司及产品具有数据。</div><div class="note">数据来源：郁见投资 MCP<br>本地数据库：DuckDB</div></div>
@@ -86,7 +86,8 @@ function createMultiSelect({id,options,selected,placeholder,allValue=null,allVal
   MULTI_SELECTS.push(control);control.sync();
 }
 function bondLabel(index){return BOND_LABELS[DATA.bondTypes[index]]||DATA.bondTypes[index]}
-function selectedBondLabel(){const labels=Array.from(state.bond).map(value=>value==="rate"?"利率债（国债+地方债+政金债）":bondLabel(value));return labels.length?labels.join("、"):"未选择债券分类"}
+function bondValueLabel(value){return value==="rate"?"利率债（国债+地方债+政金债）":bondLabel(value)}
+function selectedBondLabel(){const labels=Array.from(state.bond).map(bondValueLabel);return labels.length?labels.join("、"):"未选择债券分类"}
 function isFullSelection(selected,values){return selected.size===values.length&&values.every(value=>selected.has(value))}
 function selectedInstitutionLabel(){if(isFullSelection(state.institution,ALL_INSTITUTIONS))return "全部机构";if(!state.institution.size)return "未选择机构";const names=selectedInstitutions().map(index=>DATA.institutions[index]);return names.length>3?`已选 ${names.length} 家机构`:names.join("、")}
 function selectedTenorLabel(){if(isFullSelection(state.tenor,DEFAULT_TENORS))return "全部期限（不含合计）";if(!state.tenor.size)return "未选择期限";const names=selectedTenors().map(index=>DATA.tenors[index]);return names.length>4?`已选 ${names.length} 个期限`:names.join("、")}
@@ -94,7 +95,8 @@ function formatNumber(value,signed=true){const number=Math.abs(value)<0.005?0:va
 function valueClass(value){return value>0?"buy":value<0?"sell":"neutral"}
 function selectedTenors(){return Array.from(state.tenor).sort((a,b)=>a-b)}
 function selectedInstitutions(){return Array.from(state.institution).sort((a,b)=>a-b)}
-function bondMatches(row){for(const value of state.bond){if(value==="rate"&&RATE_INDICES.has(row[2]))return true;if(value===row[2])return true}return false}
+function bondValueMatches(row,value){return value==="rate"?RATE_INDICES.has(row[2]):value===row[2]}
+function bondMatches(row){for(const value of state.bond){if(bondValueMatches(row,value))return true}return false}
 function baseMatches(row){return bondMatches(row)&&state.tenor.has(row[3])&&state.institution.has(row[1])}
 function currentRows(){
   if(state.frequency==="Y")return DATA.rows.filter(row=>row[0]===state.year&&baseMatches(row));
@@ -138,12 +140,23 @@ function render(){
   setCard("net-value",net);setCard("buy-value",buy);setCard("sell-value",sell);
   $("selection-summary").textContent=`${periodText()}｜${selectedBondLabel()}｜${selectedInstitutionLabel()}｜${selectedTenorLabel()}`;
   $("tenor-title").textContent=`分期限${config.label}买入与卖出`;$("institution-title").textContent=`分机构${config.label}买入与卖出`;$("matrix-title").textContent=`机构 × 期限${config.label}明细`;
-  const tenorMap=aggregate(rows,3);renderBars("tenor-chart",selectedTenors().map(i=>[DATA.tenors[i],tenorMap.get(i)||0]));
+  renderTenorBreakdown(rows);
   const institutionMap=aggregate(rows,1);renderBars("institution-chart",selectedInstitutions().map(i=>[DATA.institutions[i],institutionMap.get(i)||0]));
   renderMatrix(rows);if(state.frequency==="Y")renderAnnualComparison();else renderPeriodComparison();
 }
 function setCard(id,value){const element=$(id);element.textContent=formatNumber(value);element.className="card-value "+valueClass(value)}
-function renderBars(id,entries){const max=Math.max(...entries.map(([,value])=>Math.abs(value)),1);$(id).innerHTML=entries.map(([label,value])=>{const width=Math.abs(value)/max*100;const left=value<0?`<div class="bar-fill sell-bg" style="width:${width}%"></div>`:"";const right=value>0?`<div class="bar-fill buy-bg" style="width:${width}%"></div>`:"";return `<div class="chart-row"><div class="chart-label" title="${escapeHtml(label)}">${escapeHtml(label)}</div><div class="bar-pair"><div class="bar-left">${left}</div><div class="bar-right">${right}</div></div><div class="chart-value ${valueClass(value)}">${formatNumber(value)}</div></div>`}).join("")}
+function buildTenorGroups(rows){
+  const groups=[];
+  for(const bond of state.bond){for(const institution of selectedInstitutions()){const groupRows=rows.filter(row=>row[1]===institution&&bondValueMatches(row,bond));const tenorMap=aggregate(groupRows,3);const entries=selectedTenors().map(index=>[DATA.tenors[index],tenorMap.get(index)||0]);groups.push({key:`${bondValueLabel(bond)}｜${DATA.institutions[institution]}`,entries,net:entries.reduce((sum,[,value])=>sum+value,0)})}}
+  return groups;
+}
+function renderTenorBreakdown(rows){
+  if(!state.bond.size||!state.institution.size||!state.tenor.size){$("tenor-chart").innerHTML='<div class="empty">请选择债券分类、机构和期限</div>';return}
+  const groups=buildTenorGroups(rows);const max=Math.max(...groups.flatMap(group=>group.entries.map(([,value])=>Math.abs(value))),1);
+  $("tenor-chart").innerHTML=groups.map(group=>`<div class="chart-group"><div class="chart-group-heading"><div class="chart-group-title">${escapeHtml(group.key)}</div><div class="chart-group-net ${valueClass(group.net)}">合计 ${formatNumber(group.net)}</div></div>${barRowsHtml(group.entries,max)}</div>`).join("");
+}
+function barRowsHtml(entries,max){return entries.map(([label,value])=>{const width=Math.abs(value)/max*100;const left=value<0?`<div class="bar-fill sell-bg" style="width:${width}%"></div>`:"";const right=value>0?`<div class="bar-fill buy-bg" style="width:${width}%"></div>`:"";return `<div class="chart-row"><div class="chart-label" title="${escapeHtml(label)}">${escapeHtml(label)}</div><div class="bar-pair"><div class="bar-left">${left}</div><div class="bar-right">${right}</div></div><div class="chart-value ${valueClass(value)}">${formatNumber(value)}</div></div>`}).join("")}
+function renderBars(id,entries){const max=Math.max(...entries.map(([,value])=>Math.abs(value)),1);$(id).innerHTML=barRowsHtml(entries,max)}
 function renderMatrix(rows){const pairMap=aggregatePair(rows);const institutions=selectedInstitutions();const tenors=selectedTenors();const max=Math.max(...Array.from(pairMap.values()).map(Math.abs),1);let html=`<table><thead><tr><th>机构</th>${tenors.map(i=>`<th>${escapeHtml(DATA.tenors[i])}</th>`).join("")}</tr></thead><tbody>`;
   for(const institution of institutions){html+=`<tr><td>${escapeHtml(DATA.institutions[institution])}</td>`;for(const tenor of tenors){const value=pairMap.get(institution+":"+tenor);if(value===undefined){html+='<td class="heatmap-cell">—</td>';continue}const alpha=0.08+Math.abs(value)/max*0.72;const color=value>0?`rgba(220,38,38,${alpha})`:value<0?`rgba(5,150,105,${alpha})`:"transparent";const text=alpha>0.5?"#fff":"";html+=`<td class="heatmap-cell ${valueClass(value)}" style="background:${color};color:${text}" title="${formatNumber(value)} 亿元">${formatNumber(value)}</td>`}html+="</tr>"}$("matrix").innerHTML=html+"</tbody></table>"}
 function renderAnnualComparison(){
