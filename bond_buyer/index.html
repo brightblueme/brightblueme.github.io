@@ -13,6 +13,7 @@ h1{font-size:28px;margin:0 0 8px}.subtitle,.note{color:var(--muted);font-size:13
 .filters{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr)) auto;gap:14px;background:var(--card);padding:18px;border-radius:14px;box-shadow:0 3px 16px #0f172a0a;margin-bottom:18px}.filters.annual{grid-template-columns:repeat(4,minmax(150px,1fr)) auto}
 .filter label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--text);font-size:14px}
 button{align-self:end;border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 18px;cursor:pointer;font-size:14px}button:hover{background:#1d4ed8}
+.multi-select{position:relative}.multi-select-trigger{align-self:auto;width:100%;padding:10px 30px 10px 12px;border:1px solid #cbd5e1;background:white;color:var(--text);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}.multi-select-trigger:hover{background:#f8fafc}.multi-select-trigger:after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg)}.multi-select-menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:100%;max-width:340px;max-height:310px;overflow:auto;padding:6px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0f172a26}.filter .multi-select-option{display:flex;align-items:center;gap:8px;padding:8px;color:var(--text);font-size:13px;margin:0;border-radius:6px;cursor:pointer;white-space:nowrap}.filter .multi-select-option:hover{background:#f1f5f9}.multi-select-option input{margin:0;accent-color:var(--blue);flex:0 0 auto}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}.card,.panel{background:var(--card);border-radius:14px;box-shadow:0 3px 16px #0f172a0a}.card{padding:20px}.card-title{font-size:13px;color:var(--muted);margin-bottom:10px}.card-value{font-size:27px;font-weight:700}.buy{color:var(--buy)}.sell{color:var(--sell)}.neutral{color:var(--blue)}
 .panel{padding:20px;margin-bottom:18px}.panel h2{font-size:17px;margin:0 0 5px}.panel-desc{font-size:12px;color:var(--muted);margin-bottom:18px}.chart-row{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:12px;margin:11px 0;font-size:13px}.chart-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chart-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .bar-pair{display:grid;grid-template-columns:1fr 1fr;height:14px;background:#f8fafc;border-radius:3px;overflow:hidden}.bar-left{border-right:1px solid #cbd5e1;display:flex;justify-content:flex-end}.bar-right{display:flex;justify-content:flex-start}.bar-fill{height:100%}.bar-fill.buy-bg{background:var(--buy)}.bar-fill.sell-bg{background:var(--sell)}
@@ -36,9 +37,9 @@ button{align-self:end;border:0;border-radius:8px;background:var(--blue);color:wh
   <div class="filters">
     <div class="filter" id="year-filter"><label>年度</label><select id="year-select"></select></div>
     <div class="filter" id="period-filter"><label id="period-label" for="period-select">交易日</label><select id="period-select"></select></div>
-    <div class="filter"><label for="bond-select">债券分类</label><select id="bond-select"></select></div>
-    <div class="filter"><label for="institution-select">机构</label><select id="institution-select"></select></div>
-    <div class="filter"><label for="tenor-select">期限</label><select id="tenor-select"></select></div>
+    <div class="filter"><label>债券分类</label><div class="multi-select" id="bond-select"></div></div>
+    <div class="filter"><label>机构</label><div class="multi-select" id="institution-select"></div></div>
+    <div class="filter"><label>期限</label><div class="multi-select" id="tenor-select"></div></div>
     <button id="export-button">导出当前明细</button>
   </div>
   <div class="cards">
@@ -65,17 +66,36 @@ const FREQUENCIES={
 };
 const TOTAL_TENOR=DATA.tenors.indexOf("合计");
 const RATE_INDICES=new Set(RATE_BONDS.map(x=>DATA.bondTypes.indexOf(x)).filter(x=>x>=0));
-const state={frequency:"D",year:DATA.years.length-1,period:-1,bond:"rate",institution:-1,tenor:-2};
+const ALL_INSTITUTIONS=DATA.institutions.map((_,index)=>index);
+const DEFAULT_TENORS=DATA.tenors.map((_,index)=>index).filter(index=>index!==TOTAL_TENOR);
+const state={frequency:"D",year:DATA.years.length-1,period:-1,bond:new Set(["rate"]),institution:new Set(ALL_INSTITUTIONS),tenor:new Set(DEFAULT_TENORS)};
+const MULTI_SELECTS=[];
 const $=id=>document.getElementById(id);
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function closeMultiSelects(){MULTI_SELECTS.forEach(control=>control.close())}
+function createMultiSelect({id,options,selected,placeholder,allValue=null,allValues=[]}){
+  const container=$(id);container.innerHTML=`<button type="button" class="multi-select-trigger" aria-haspopup="true" aria-expanded="false"></button><div class="multi-select-menu hidden">${options.map((option,index)=>`<label class="multi-select-option"><input type="checkbox" data-option-index="${index}"><span>${escapeHtml(option.label)}</span></label>`).join("")}</div>`;
+  const trigger=container.querySelector(".multi-select-trigger");const menu=container.querySelector(".multi-select-menu");const inputs=Array.from(container.querySelectorAll("input[type=checkbox]"));
+  const control={
+    sync(){const isAll=allValue!==null&&selected.size===allValues.length&&allValues.every(value=>selected.has(value));const selectedOptions=options.filter(option=>option.value!==allValue&&selected.has(option.value));inputs.forEach((input,index)=>{const value=options[index].value;input.checked=value===allValue?isAll:selected.has(value)});trigger.textContent=isAll?options.find(option=>option.value===allValue).label:selectedOptions.length===0?placeholder:selectedOptions.length===1?selectedOptions[0].label:`已选 ${selectedOptions.length} 项`;trigger.title=selectedOptions.map(option=>option.label).join("、");trigger.setAttribute("aria-label",`${placeholder}：${trigger.textContent}`)},
+    close(){menu.classList.add("hidden");trigger.setAttribute("aria-expanded","false")}
+  };
+  trigger.onclick=event=>{event.stopPropagation();const shouldOpen=menu.classList.contains("hidden");closeMultiSelects();if(shouldOpen){menu.classList.remove("hidden");trigger.setAttribute("aria-expanded","true")}};
+  menu.onclick=event=>event.stopPropagation();
+  inputs.forEach((input,index)=>input.onchange=()=>{const value=options[index].value;if(allValue!==null&&value===allValue){selected.clear();if(input.checked)allValues.forEach(item=>selected.add(item))}else if(input.checked)selected.add(value);else selected.delete(value);render()});
+  MULTI_SELECTS.push(control);control.sync();
+}
 function bondLabel(index){return BOND_LABELS[DATA.bondTypes[index]]||DATA.bondTypes[index]}
-function selectedBondLabel(){return state.bond==="rate"?"利率债（国债+地方债+政金债）":bondLabel(Number(state.bond))}
+function selectedBondLabel(){const labels=Array.from(state.bond).map(value=>value==="rate"?"利率债（国债+地方债+政金债）":bondLabel(value));return labels.length?labels.join("、"):"未选择债券分类"}
+function isFullSelection(selected,values){return selected.size===values.length&&values.every(value=>selected.has(value))}
+function selectedInstitutionLabel(){if(isFullSelection(state.institution,ALL_INSTITUTIONS))return "全部机构";if(!state.institution.size)return "未选择机构";const names=selectedInstitutions().map(index=>DATA.institutions[index]);return names.length>3?`已选 ${names.length} 家机构`:names.join("、")}
+function selectedTenorLabel(){if(isFullSelection(state.tenor,DEFAULT_TENORS))return "全部期限（不含合计）";if(!state.tenor.size)return "未选择期限";const names=selectedTenors().map(index=>DATA.tenors[index]);return names.length>4?`已选 ${names.length} 个期限`:names.join("、")}
 function formatNumber(value,signed=true){const number=Math.abs(value)<0.005?0:value;const text=number.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});return signed&&number>0?"+"+text:text}
 function valueClass(value){return value>0?"buy":value<0?"sell":"neutral"}
-function selectedTenors(){if(state.tenor===-2)return DATA.tenors.map((_,i)=>i).filter(i=>i!==TOTAL_TENOR);return [Number(state.tenor)]}
-function selectedInstitutions(){return state.institution===-1?DATA.institutions.map((_,i)=>i):[Number(state.institution)]}
-function bondMatches(row){return state.bond==="rate"?RATE_INDICES.has(row[2]):row[2]===Number(state.bond)}
-function baseMatches(row){const tenorOk=state.tenor===-2?row[3]!==TOTAL_TENOR:row[3]===Number(state.tenor);const institutionOk=state.institution===-1||row[1]===state.institution;return bondMatches(row)&&tenorOk&&institutionOk}
+function selectedTenors(){return Array.from(state.tenor).sort((a,b)=>a-b)}
+function selectedInstitutions(){return Array.from(state.institution).sort((a,b)=>a-b)}
+function bondMatches(row){for(const value of state.bond){if(value==="rate"&&RATE_INDICES.has(row[2]))return true;if(value===row[2])return true}return false}
+function baseMatches(row){return bondMatches(row)&&state.tenor.has(row[3])&&state.institution.has(row[1])}
 function currentRows(){
   if(state.frequency==="Y")return DATA.rows.filter(row=>row[0]===state.year&&baseMatches(row));
   if(state.period<0)return [];
@@ -103,17 +123,20 @@ function periodText(){
   return state.frequency==="W"?`${period} 当周`:period;
 }
 function init(){DATA.years.forEach((year,index)=>$("year-select").add(new Option(year,index)));$("year-select").value=state.year;
-  $("bond-select").add(new Option("利率债（国债+地方债+政金债）","rate"));const preferred=["国债","地方债","政金债","中票","短融","企业债","存单","ABS","其他（二永等）","信用债","合计"];const indices=preferred.map(x=>DATA.bondTypes.indexOf(x)).filter(x=>x>=0);DATA.bondTypes.forEach((_,i)=>{if(!indices.includes(i))indices.push(i)});indices.forEach(i=>$("bond-select").add(new Option(bondLabel(i),i)));
-  $("institution-select").add(new Option("全部机构",-1));DATA.institutions.forEach((name,i)=>$("institution-select").add(new Option(name,i)));
-  $("tenor-select").add(new Option("全部期限（不含合计）",-2));DATA.tenors.forEach((name,i)=>$("tenor-select").add(new Option(name,i)));
-  $("year-select").onchange=e=>{state.year=Number(e.target.value);state.period=-1;render()};$("period-select").onchange=e=>{state.period=Number(e.target.value);render()};$("bond-select").onchange=e=>{state.bond=e.target.value;render()};$("institution-select").onchange=e=>{state.institution=Number(e.target.value);render()};$("tenor-select").onchange=e=>{state.tenor=Number(e.target.value);render()};$("export-button").onclick=exportCsv;
+  const preferred=["国债","地方债","政金债","中票","短融","企业债","存单","ABS","其他（二永等）","信用债","合计"];const indices=preferred.map(x=>DATA.bondTypes.indexOf(x)).filter(x=>x>=0);DATA.bondTypes.forEach((_,i)=>{if(!indices.includes(i))indices.push(i)});
+  const bondOptions=[{value:"rate",label:"利率债（国债+地方债+政金债）"}];indices.forEach(index=>bondOptions.push({value:index,label:bondLabel(index)}));
+  createMultiSelect({id:"bond-select",options:bondOptions,selected:state.bond,placeholder:"请选择债券分类"});
+  createMultiSelect({id:"institution-select",options:[{value:-1,label:"全部机构"},...DATA.institutions.map((label,value)=>({label,value}))],selected:state.institution,placeholder:"请选择机构",allValue:-1,allValues:ALL_INSTITUTIONS});
+  createMultiSelect({id:"tenor-select",options:[{value:-2,label:"全部期限（不含合计）"},...DATA.tenors.map((label,value)=>({label,value}))],selected:state.tenor,placeholder:"请选择期限",allValue:-2,allValues:DEFAULT_TENORS});
+  $("year-select").onchange=e=>{state.year=Number(e.target.value);state.period=-1;render()};$("period-select").onchange=e=>{state.period=Number(e.target.value);render()};$("export-button").onclick=exportCsv;
   document.querySelectorAll(".frequency-tabs button").forEach(button=>button.onclick=()=>{state.frequency=button.dataset.frequency;state.period=-1;render()});
+  document.addEventListener("click",closeMultiSelects);document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMultiSelects()});
   $("data-updated").textContent="数据更新："+DATA.dataUpdated;render()}
 function render(){
-  renderPeriodSelector();const config=FREQUENCIES[state.frequency];const rows=currentRows();const values=rows.map(row=>row[4]);const net=values.reduce((a,b)=>a+b,0);const buy=values.filter(x=>x>0).reduce((a,b)=>a+b,0);const sell=values.filter(x=>x<0).reduce((a,b)=>a+b,0);
+  renderPeriodSelector();MULTI_SELECTS.forEach(control=>control.sync());const config=FREQUENCIES[state.frequency];const rows=currentRows();const values=rows.map(row=>row[4]);const net=values.reduce((a,b)=>a+b,0);const buy=values.filter(x=>x>0).reduce((a,b)=>a+b,0);const sell=values.filter(x=>x<0).reduce((a,b)=>a+b,0);
   $("net-card-title").textContent=`${config.cardLabel}净买入`;$("buy-card-title").textContent=`${config.cardLabel}净买入（正值合计）`;$("sell-card-title").textContent=`${config.cardLabel}净卖出（负值合计）`;
   setCard("net-value",net);setCard("buy-value",buy);setCard("sell-value",sell);
-  $("selection-summary").textContent=`${periodText()}｜${selectedBondLabel()}｜${state.institution===-1?"全部机构":DATA.institutions[state.institution]}｜${state.tenor===-2?"全部期限（不含合计）":DATA.tenors[state.tenor]}`;
+  $("selection-summary").textContent=`${periodText()}｜${selectedBondLabel()}｜${selectedInstitutionLabel()}｜${selectedTenorLabel()}`;
   $("tenor-title").textContent=`分期限${config.label}买入与卖出`;$("institution-title").textContent=`分机构${config.label}买入与卖出`;$("matrix-title").textContent=`机构 × 期限${config.label}明细`;
   const tenorMap=aggregate(rows,3);renderBars("tenor-chart",selectedTenors().map(i=>[DATA.tenors[i],tenorMap.get(i)||0]));
   const institutionMap=aggregate(rows,1);renderBars("institution-chart",selectedInstitutions().map(i=>[DATA.institutions[i],institutionMap.get(i)||0]));
