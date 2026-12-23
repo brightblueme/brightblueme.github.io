@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>妖股监测 Dashboard｜20261222</title>
+<title>妖股监测 Dashboard｜20261223</title>
 <style>
 :root{--navy:#172b4d;--blue:#286da8;--muted:#68788e;--line:#e2e9f1;--bg:#f3f6fa;--red:#bd3f46;--green:#137a6c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:Inter,"Microsoft YaHei",Arial,sans-serif}header{padding:28px 36px;background:linear-gradient(125deg,#132840,#285f8f);color:#fff}header h1{margin:0 0 8px;font-size:27px}header p{margin:5px 0;color:#dce8f5;font-size:13px}main{max-width:1700px;margin:auto;padding:22px}.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px #1d355708}.card{padding:18px}.card-label{font-size:12px;color:var(--muted)}.card-value{font-size:30px;font-weight:750;margin-top:8px}.panel{padding:18px 20px;margin-bottom:18px;min-width:0}.panel h2{font-size:18px;margin:0 0 7px}.sub{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bar-row{display:grid;grid-template-columns:150px 1fr 42px;gap:10px;align-items:center;margin:11px 0;font-size:12px}.bar-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar-row b{text-align:right}.bar-track{height:10px;background:#edf1f5;border-radius:6px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:6px}.bar.score{background:var(--red)}.table-wrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:8px}.data-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.data-table th{position:sticky;top:0;background:#eaf0f6;color:#42566e;z-index:2}.data-table th,.data-table td{padding:9px 10px;border-bottom:1px solid #e8edf3;text-align:right}.data-table th:first-child,.data-table td:first-child{text-align:left}#poolTable th:last-child,#poolTable td:last-child{text-align:left;white-space:normal;min-width:280px}.data-table tbody tr:hover{background:#f4f8fc}.search{width:min(430px,100%);height:38px;border:1px solid #ccd8e5;border-radius:7px;padding:0 12px;margin:0 0 12px;color:var(--navy)}.downloads{display:flex;gap:10px;flex-wrap:wrap}.downloads a{color:var(--blue);font-size:12px;text-decoration:none;border:1px solid #cad8e7;padding:7px 10px;border-radius:6px}.empty{padding:30px;text-align:center;color:var(--muted)}footer{text-align:center;color:#8491a2;font-size:12px;line-height:1.8;padding:12px}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:14px}header{padding:22px}}
 </style></head><body>
-<header><h1>妖股监测 Dashboard</h1><p>交易日：20261222　｜　生成时间：2026-12-23T07:55:49</p><p>数据源：C:\Coder\00-DataFetcher\data\market_data.duckdb　｜　价格口径：前复权</p></header>
-<main><div class="cards"><div class='card'><div class='card-label'>当日涨停</div><div class='card-value'>37</div></div><div class='card'><div class='card-label'>二连板</div><div class='card-value'>9</div></div><div class='card'><div class='card-label'>三连板</div><div class='card-value'>3</div></div><div class='card'><div class='card-label'>市场最高连板</div><div class='card-value'>4</div></div><div class='card'><div class='card-label'>入选观察池</div><div class='card-value'>1</div></div></div>
-<div class="grid"><section class="panel"><h2>行业涨停分布</h2><div class="sub">按当日全部涨停股票统计，展示涨停数量最多的前 12 个行业。</div><div class='bar-row'><span>汽车配件</span><div class='bar-track'><div class='bar' style='width:100.0%'></div></div><b>7</b></div><div class='bar-row'><span>食品</span><div class='bar-track'><div class='bar' style='width:57.1%'></div></div><b>4</b></div><div class='bar-row'><span>农药化肥</span><div class='bar-track'><div class='bar' style='width:28.6%'></div></div><b>2</b></div><div class='bar-row'><span>供气供热</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>元器件</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>全国地产</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>公共交通</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>化学制药</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>化工原料</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>乳制品</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>专用机械</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div><div class='bar-row'><span>医疗保健</span><div class='bar-track'><div class='bar' style='width:14.3%'></div></div><b>1</b></div></section>
-<section class="panel"><h2>观察池综合得分</h2><div class="sub">原始得分满分 55 分，综合得分归一化至 100 分。</div><div class='bar-row'><span>红太阳（2板）</span><div class='bar-track'><div class='bar score' style='width:60.0%'></div></div><b>60.0</b></div></section></div>
+<header><h1>妖股监测 Dashboard</h1><p>交易日：20261223　｜　生成时间：2026-12-24T07:39:17</p><p>数据源：C:\Coder\00-DataFetcher\data\market_data.duckdb　｜　价格口径：前复权</p></header>
+<main><div class="cards"><div class='card'><div class='card-label'>当日涨停</div><div class='card-value'>35</div></div><div class='card'><div class='card-label'>二连板</div><div class='card-value'>4</div></div><div class='card'><div class='card-label'>三连板</div><div class='card-value'>0</div></div><div class='card'><div class='card-label'>市场最高连板</div><div class='card-value'>5</div></div><div class='card'><div class='card-label'>入选观察池</div><div class='card-value'>1</div></div></div>
+<div class="grid"><section class="panel"><h2>行业涨停分布</h2><div class="sub">按当日全部涨停股票统计，展示涨停数量最多的前 12 个行业。</div><div class='bar-row'><span>汽车配件</span><div class='bar-track'><div class='bar' style='width:100.0%'></div></div><b>5</b></div><div class='bar-row'><span>家用电器</span><div class='bar-track'><div class='bar' style='width:60.0%'></div></div><b>3</b></div><div class='bar-row'><span>通信设备</span><div class='bar-track'><div class='bar' style='width:60.0%'></div></div><b>3</b></div><div class='bar-row'><span>渔业</span><div class='bar-track'><div class='bar' style='width:40.0%'></div></div><b>2</b></div><div class='bar-row'><span>广告包装</span><div class='bar-track'><div class='bar' style='width:40.0%'></div></div><b>2</b></div><div class='bar-row'><span>陶瓷</span><div class='bar-track'><div class='bar' style='width:40.0%'></div></div><b>2</b></div><div class='bar-row'><span>IT设备</span><div class='bar-track'><div class='bar' style='width:20.0%'></div></div><b>1</b></div><div class='bar-row'><span>仓储物流</span><div class='bar-track'><div class='bar' style='width:20.0%'></div></div><b>1</b></div><div class='bar-row'><span>医药商业</span><div class='bar-track'><div class='bar' style='width:20.0%'></div></div><b>1</b></div><div class='bar-row'><span>医疗保健</span><div class='bar-track'><div class='bar' style='width:20.0%'></div></div><b>1</b></div><div class='bar-row'><span>区域地产</span><div class='bar-track'><div class='bar' style='width:20.0%'></div></div><b>1</b></div><div class='bar-row'><span>化工原料</span><div class='bar-track'><div class='bar' style='width:20.0%'></div></div><b>1</b></div></section>
+<section class="panel"><h2>观察池综合得分</h2><div class="sub">原始得分满分 55 分，综合得分归一化至 100 分。</div><div class='bar-row'><span>广东鸿图（2板）</span><div class='bar-track'><div class='bar score' style='width:54.5%'></div></div><b>54.5</b></div></section></div>
 <section class="panel"><h2>精选观察池</h2><div class="sub">主板二连板、三连板，并通过市值、价格、换手率和历史位置过滤。输入任意字段内容可筛选当前表格。</div><input id="poolSearch" class="search" placeholder="搜索代码、名称、行业或入选亮点" onkeyup="filterTable('poolSearch','poolTable')"><div class="table-wrap"><table id='poolTable' class="dataframe data-table">
   <thead>
     <tr style="text-align: right;">
@@ -43,32 +43,32 @@
   </thead>
   <tbody>
     <tr>
-      <td>20261222</td>
-      <td>000525.SZ</td>
-      <td>红太阳</td>
-      <td>农药化肥</td>
+      <td>20261223</td>
+      <td>002101.SZ</td>
+      <td>广东鸿图</td>
+      <td>汽车配件</td>
       <td>2</td>
-      <td>5.60</td>
-      <td>6.06</td>
-      <td>5.21</td>
-      <td>6.06</td>
-      <td>9.98</td>
-      <td>2473989.39</td>
-      <td>138705.96</td>
-      <td>67.37</td>
-      <td>26.09</td>
-      <td>1.57</td>
-      <td>5.01</td>
-      <td>5.03</td>
-      <td>-0.40</td>
-      <td>6.30</td>
-      <td>-3.81</td>
-      <td>2</td>
-      <td>2</td>
+      <td>8.66</td>
+      <td>8.81</td>
+      <td>8.20</td>
+      <td>8.81</td>
+      <td>9.99</td>
+      <td>313674.47</td>
+      <td>27101.55</td>
+      <td>58.34</td>
+      <td>9.64</td>
+      <td>6.66</td>
+      <td>7.28</td>
+      <td>8.90</td>
+      <td>-18.20</td>
+      <td>8.99</td>
+      <td>-2.00</td>
+      <td>5</td>
       <td>4</td>
-      <td>33</td>
-      <td>60.00</td>
-      <td>健康换手(26.1%) | 细分身位龙 | 冰点破局期</td>
+      <td>5</td>
+      <td>30</td>
+      <td>54.50</td>
+      <td>放量(量比6.7) | 板块共振(汽车配件5板)</td>
     </tr>
   </tbody>
 </table></div></section>
@@ -94,637 +94,603 @@
   </thead>
   <tbody>
     <tr>
-      <td>20261222</td>
+      <td>20261223</td>
       <td>000573.SZ</td>
       <td>粤宏远A</td>
       <td>区域地产</td>
-      <td>4</td>
-      <td>10.04</td>
+      <td>5</td>
+      <td>9.93</td>
       <td>9.80</td>
-      <td>6.14</td>
-      <td>60688.03</td>
-      <td>3726.25</td>
-      <td>38.84</td>
-      <td>1.20</td>
-      <td>0.12</td>
+      <td>6.75</td>
+      <td>622700.40</td>
+      <td>42004.21</td>
+      <td>42.70</td>
+      <td>12.33</td>
+      <td>1.33</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>000796.SZ</td>
-      <td>凯撒旅业</td>
-      <td>旅游服务</td>
-      <td>3</td>
-      <td>9.95</td>
-      <td>9.80</td>
-      <td>4.09</td>
-      <td>1200703.88</td>
-      <td>48865.45</td>
-      <td>54.43</td>
-      <td>11.69</td>
-      <td>3.61</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>002501.SZ</td>
-      <td>*ST利源</td>
-      <td>铝</td>
-      <td>3</td>
-      <td>10.34</td>
-      <td>4.80</td>
-      <td>0.96</td>
-      <td>1418210.72</td>
-      <td>13373.36</td>
-      <td>34.03</td>
-      <td>5.19</td>
-      <td>1.61</td>
-      <td>是</td>
-      <td>是</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
+      <td>20261223</td>
       <td>002547.SZ</td>
       <td>*ST春兴</td>
       <td>汽车配件</td>
-      <td>3</td>
-      <td>10.40</td>
+      <td>4</td>
+      <td>10.14</td>
       <td>4.80</td>
-      <td>1.38</td>
-      <td>16139.00</td>
-      <td>222.72</td>
-      <td>15.25</td>
-      <td>0.20</td>
-      <td>0.11</td>
+      <td>1.52</td>
+      <td>1129740.00</td>
+      <td>16940.16</td>
+      <td>16.79</td>
+      <td>13.96</td>
+      <td>9.57</td>
       <td>是</td>
       <td>是</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>000525.SZ</td>
-      <td>红太阳</td>
-      <td>农药化肥</td>
-      <td>2</td>
-      <td>9.98</td>
-      <td>9.80</td>
-      <td>6.06</td>
-      <td>2473989.39</td>
-      <td>138705.96</td>
-      <td>67.37</td>
-      <td>26.09</td>
-      <td>1.57</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>000736.SZ</td>
-      <td>中交发展</td>
-      <td>全国地产</td>
-      <td>2</td>
-      <td>10.05</td>
-      <td>9.80</td>
-      <td>4.38</td>
-      <td>345189.34</td>
-      <td>15111.80</td>
-      <td>32.72</td>
-      <td>9.66</td>
-      <td>3.67</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>001325.SZ</td>
-      <td>元创股份</td>
-      <td>橡胶</td>
-      <td>2</td>
-      <td>10.01</td>
-      <td>9.80</td>
-      <td>39.45</td>
-      <td>71512.92</td>
-      <td>27282.44</td>
-      <td>8.84</td>
-      <td>31.93</td>
-      <td>6.18</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>002482.SZ</td>
-      <td>广田集团</td>
-      <td>装修装饰</td>
-      <td>2</td>
-      <td>10.31</td>
-      <td>9.80</td>
-      <td>1.07</td>
-      <td>675828.02</td>
-      <td>7231.36</td>
-      <td>40.05</td>
-      <td>3.72</td>
-      <td>0.30</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>603080.SH</td>
-      <td>新疆火炬</td>
-      <td>供气供热</td>
-      <td>2</td>
-      <td>10.00</td>
-      <td>9.80</td>
-      <td>36.42</td>
-      <td>249861.75</td>
-      <td>88561.46</td>
-      <td>51.53</td>
-      <td>33.28</td>
-      <td>1.03</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>603293.SH</td>
-      <td>埃泰克</td>
-      <td>汽车配件</td>
-      <td>2</td>
-      <td>10.01</td>
-      <td>9.80</td>
-      <td>33.96</td>
-      <td>94656.24</td>
-      <td>30342.12</td>
-      <td>12.16</td>
-      <td>26.43</td>
-      <td>4.08</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>603712.SH</td>
-      <td>七一二</td>
-      <td>通信设备</td>
-      <td>2</td>
-      <td>10.03</td>
-      <td>9.80</td>
-      <td>13.82</td>
-      <td>762874.13</td>
-      <td>103444.71</td>
-      <td>106.69</td>
-      <td>19.12</td>
-      <td>3.55</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>603777.SH</td>
-      <td>来伊份</td>
-      <td>食品</td>
-      <td>2</td>
-      <td>10.01</td>
-      <td>9.80</td>
-      <td>14.51</td>
-      <td>263719.02</td>
-      <td>37224.38</td>
-      <td>48.52</td>
-      <td>20.11</td>
-      <td>3.18</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>605118.SH</td>
-      <td>力鼎光电</td>
-      <td>元器件</td>
-      <td>2</td>
-      <td>9.99</td>
-      <td>9.80</td>
-      <td>29.29</td>
-      <td>245963.20</td>
-      <td>71161.50</td>
-      <td>119.76</td>
-      <td>36.71</td>
-      <td>2.91</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>000010.SZ</td>
-      <td>*ST美丽</td>
-      <td>建筑工程</td>
-      <td>1</td>
-      <td>9.68</td>
-      <td>4.80</td>
-      <td>1.36</td>
-      <td>430568.17</td>
-      <td>5702.52</td>
-      <td>12.97</td>
-      <td>5.30</td>
-      <td>0.81</td>
-      <td>是</td>
-      <td>是</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
+      <td>20261223</td>
       <td>000795.SZ</td>
       <td>英洛华</td>
       <td>矿物制品</td>
-      <td>1</td>
-      <td>9.95</td>
+      <td>2</td>
+      <td>10.03</td>
       <td>9.80</td>
-      <td>9.17</td>
-      <td>856543.61</td>
-      <td>77429.66</td>
-      <td>102.36</td>
-      <td>15.34</td>
-      <td>9.16</td>
+      <td>10.09</td>
+      <td>1588726.26</td>
+      <td>158985.15</td>
+      <td>112.63</td>
+      <td>28.45</td>
+      <td>6.44</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>000908.SZ</td>
-      <td>石药景峰</td>
-      <td>化学制药</td>
-      <td>1</td>
-      <td>10.02</td>
-      <td>9.80</td>
-      <td>4.94</td>
-      <td>134652.01</td>
-      <td>6557.68</td>
-      <td>43.46</td>
-      <td>1.76</td>
-      <td>1.39</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>000985.SZ</td>
-      <td>大庆华科</td>
-      <td>化工原料</td>
-      <td>1</td>
-      <td>10.02</td>
-      <td>9.80</td>
-      <td>16.47</td>
-      <td>69954.64</td>
-      <td>11225.09</td>
-      <td>21.35</td>
-      <td>14.78</td>
-      <td>5.59</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
+      <td>20261223</td>
       <td>002101.SZ</td>
       <td>广东鸿图</td>
       <td>汽车配件</td>
-      <td>1</td>
-      <td>10.03</td>
+      <td>2</td>
+      <td>9.99</td>
       <td>9.80</td>
-      <td>8.01</td>
-      <td>75331.97</td>
-      <td>5941.25</td>
-      <td>53.04</td>
-      <td>2.32</td>
-      <td>1.77</td>
+      <td>8.81</td>
+      <td>313674.47</td>
+      <td>27101.55</td>
+      <td>58.34</td>
+      <td>9.64</td>
+      <td>6.66</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>002366.SZ</td>
-      <td>融发核电</td>
-      <td>专用机械</td>
-      <td>1</td>
-      <td>10.06</td>
-      <td>9.80</td>
-      <td>5.47</td>
-      <td>1065712.59</td>
-      <td>57305.46</td>
-      <td>101.22</td>
-      <td>8.27</td>
-      <td>2.91</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>002406.SZ</td>
-      <td>远东传动</td>
-      <td>汽车配件</td>
-      <td>1</td>
-      <td>10.06</td>
-      <td>9.80</td>
-      <td>7.11</td>
-      <td>821366.97</td>
-      <td>56478.70</td>
-      <td>39.97</td>
-      <td>15.13</td>
-      <td>2.23</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>002642.SZ</td>
-      <td>荣联科技</td>
-      <td>软件服务</td>
-      <td>1</td>
-      <td>10.04</td>
-      <td>9.80</td>
-      <td>12.93</td>
-      <td>2985943.54</td>
-      <td>365211.81</td>
-      <td>85.54</td>
-      <td>54.89</td>
-      <td>1.46</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>002662.SZ</td>
-      <td>峰璟股份</td>
-      <td>汽车配件</td>
-      <td>1</td>
-      <td>9.92</td>
-      <td>9.80</td>
-      <td>2.77</td>
-      <td>311766.54</td>
-      <td>8513.09</td>
-      <td>41.55</td>
-      <td>3.59</td>
-      <td>2.42</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
+      <td>20261223</td>
       <td>002918.SZ</td>
       <td>蒙娜丽莎</td>
       <td>陶瓷</td>
-      <td>1</td>
-      <td>10.01</td>
+      <td>2</td>
+      <td>9.98</td>
       <td>9.80</td>
-      <td>9.12</td>
-      <td>160417.42</td>
-      <td>14420.36</td>
-      <td>19.54</td>
-      <td>11.42</td>
-      <td>3.86</td>
+      <td>10.03</td>
+      <td>280483.01</td>
+      <td>28100.01</td>
+      <td>21.49</td>
+      <td>19.97</td>
+      <td>4.33</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>003026.SZ</td>
-      <td>中晶科技</td>
-      <td>半导体</td>
-      <td>1</td>
-      <td>10.01</td>
+      <td>20261223</td>
+      <td>603696.SH</td>
+      <td>安记食品</td>
+      <td>食品</td>
+      <td>2</td>
+      <td>10.03</td>
       <td>9.80</td>
-      <td>29.02</td>
-      <td>351239.06</td>
-      <td>100432.32</td>
-      <td>41.84</td>
-      <td>31.78</td>
-      <td>4.40</td>
+      <td>15.14</td>
+      <td>437696.10</td>
+      <td>62318.65</td>
+      <td>35.61</td>
+      <td>43.99</td>
+      <td>1.92</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>300068.SZ</td>
-      <td>ST南都</td>
-      <td>电气设备</td>
-      <td>1</td>
-      <td>19.84</td>
-      <td>4.80</td>
-      <td>1.51</td>
-      <td>699682.95</td>
-      <td>9925.92</td>
-      <td>12.88</td>
-      <td>9.31</td>
-      <td>1.07</td>
-      <td>否</td>
-      <td>是</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>301268.SZ</td>
-      <td>铭利达</td>
-      <td>机械基件</td>
-      <td>1</td>
-      <td>20.00</td>
-      <td>19.80</td>
-      <td>11.04</td>
-      <td>103588.20</td>
-      <td>11097.64</td>
-      <td>40.02</td>
-      <td>7.44</td>
-      <td>2.70</td>
-      <td>否</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>600530.SH</td>
-      <td>ST交昂</td>
-      <td>医疗保健</td>
+      <td>20261223</td>
+      <td>001278.SZ</td>
+      <td>一彬科技</td>
+      <td>汽车配件</td>
       <td>1</td>
       <td>10.00</td>
-      <td>4.80</td>
-      <td>4.73</td>
-      <td>134753.75</td>
-      <td>6251.83</td>
-      <td>36.65</td>
-      <td>4.04</td>
-      <td>2.18</td>
-      <td>是</td>
-      <td>是</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>603069.SH</td>
-      <td>海汽集团</td>
-      <td>公共交通</td>
-      <td>1</td>
-      <td>10.04</td>
       <td>9.80</td>
-      <td>13.37</td>
-      <td>332043.95</td>
-      <td>41961.91</td>
-      <td>42.25</td>
-      <td>25.03</td>
-      <td>3.65</td>
+      <td>14.85</td>
+      <td>48777.66</td>
+      <td>7026.48</td>
+      <td>12.67</td>
+      <td>9.49</td>
+      <td>2.17</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603178.SH</td>
-      <td>圣龙股份</td>
-      <td>汽车配件</td>
+      <td>20261223</td>
+      <td>001296.SZ</td>
+      <td>长江材料</td>
+      <td>其他建材</td>
+      <td>1</td>
+      <td>10.01</td>
+      <td>9.80</td>
+      <td>19.01</td>
+      <td>82567.74</td>
+      <td>15499.51</td>
+      <td>15.39</td>
+      <td>13.51</td>
+      <td>4.55</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002005.SZ</td>
+      <td>德豪润达</td>
+      <td>家用电器</td>
+      <td>1</td>
+      <td>10.10</td>
+      <td>9.80</td>
+      <td>2.18</td>
+      <td>158529.04</td>
+      <td>3455.93</td>
+      <td>38.19</td>
+      <td>1.19</td>
+      <td>0.40</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002017.SZ</td>
+      <td>东信和平</td>
+      <td>通信设备</td>
+      <td>1</td>
+      <td>10.03</td>
+      <td>9.80</td>
+      <td>18.98</td>
+      <td>1194149.39</td>
+      <td>220501.81</td>
+      <td>110.12</td>
+      <td>36.91</td>
+      <td>1.21</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002086.SZ</td>
+      <td>东方海洋</td>
+      <td>渔业</td>
+      <td>1</td>
+      <td>10.02</td>
+      <td>9.80</td>
+      <td>6.92</td>
+      <td>4570774.94</td>
+      <td>309847.76</td>
+      <td>109.40</td>
+      <td>28.91</td>
+      <td>0.71</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002104.SZ</td>
+      <td>恒宝股份</td>
+      <td>通信设备</td>
+      <td>1</td>
+      <td>10.01</td>
+      <td>9.80</td>
+      <td>11.10</td>
+      <td>374568.67</td>
+      <td>41065.97</td>
+      <td>67.45</td>
+      <td>6.45</td>
+      <td>0.42</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002191.SZ</td>
+      <td>劲嘉股份</td>
+      <td>广告包装</td>
+      <td>1</td>
+      <td>10.06</td>
+      <td>9.80</td>
+      <td>3.61</td>
+      <td>883779.00</td>
+      <td>31519.52</td>
+      <td>50.64</td>
+      <td>7.67</td>
+      <td>2.67</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002197.SZ</td>
+      <td>证通电子</td>
+      <td>IT设备</td>
+      <td>1</td>
+      <td>9.95</td>
+      <td>9.80</td>
+      <td>9.72</td>
+      <td>2299342.74</td>
+      <td>219625.05</td>
+      <td>51.90</td>
+      <td>50.09</td>
+      <td>1.35</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002242.SZ</td>
+      <td>九阳股份</td>
+      <td>家用电器</td>
+      <td>1</td>
+      <td>10.01</td>
+      <td>9.80</td>
+      <td>37.03</td>
+      <td>1419954.99</td>
+      <td>503203.22</td>
+      <td>282.08</td>
+      <td>54.24</td>
+      <td>1.19</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002519.SZ</td>
+      <td>银河电子</td>
+      <td>通信设备</td>
+      <td>1</td>
+      <td>10.09</td>
+      <td>9.80</td>
+      <td>4.91</td>
+      <td>771553.36</td>
+      <td>37370.16</td>
+      <td>55.16</td>
+      <td>10.31</td>
+      <td>2.11</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002584.SZ</td>
+      <td>西陇科学</td>
+      <td>化工原料</td>
+      <td>1</td>
+      <td>10.00</td>
+      <td>9.80</td>
+      <td>8.36</td>
+      <td>1114988.61</td>
+      <td>91776.96</td>
+      <td>40.22</td>
+      <td>24.89</td>
+      <td>3.06</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002696.SZ</td>
+      <td>百洋股份</td>
+      <td>饲料</td>
+      <td>1</td>
+      <td>10.01</td>
+      <td>9.80</td>
+      <td>8.35</td>
+      <td>1194868.26</td>
+      <td>94166.69</td>
+      <td>27.91</td>
+      <td>64.56</td>
+      <td>1.75</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002856.SZ</td>
+      <td>*ST美芝</td>
+      <td>装修装饰</td>
+      <td>1</td>
+      <td>9.99</td>
+      <td>4.80</td>
+      <td>17.28</td>
+      <td>38529.00</td>
+      <td>6516.90</td>
+      <td>21.41</td>
+      <td>4.85</td>
+      <td>0.85</td>
+      <td>是</td>
+      <td>是</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>002889.SZ</td>
+      <td>东方嘉盛</td>
+      <td>仓储物流</td>
       <td>1</td>
       <td>9.99</td>
       <td>9.80</td>
-      <td>16.62</td>
-      <td>85964.13</td>
-      <td>14157.17</td>
-      <td>39.29</td>
-      <td>9.01</td>
-      <td>0.83</td>
+      <td>16.41</td>
+      <td>532787.39</td>
+      <td>85392.01</td>
+      <td>41.24</td>
+      <td>47.76</td>
+      <td>2.05</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603196.SH</td>
-      <td>璞源材料</td>
-      <td>服饰</td>
+      <td>20261223</td>
+      <td>002969.SZ</td>
+      <td>嘉美包装</td>
+      <td>广告包装</td>
       <td>1</td>
-      <td>10.00</td>
+      <td>10.03</td>
       <td>9.80</td>
-      <td>16.39</td>
-      <td>112553.13</td>
-      <td>17551.76</td>
-      <td>38.84</td>
-      <td>8.63</td>
-      <td>1.52</td>
+      <td>9.54</td>
+      <td>136523.45</td>
+      <td>13024.34</td>
+      <td>104.25</td>
+      <td>2.28</td>
+      <td>0.19</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603352.SH</td>
-      <td>至信股份</td>
+      <td>20261223</td>
+      <td>003012.SZ</td>
+      <td>东鹏控股</td>
+      <td>陶瓷</td>
+      <td>1</td>
+      <td>10.05</td>
+      <td>9.80</td>
+      <td>4.71</td>
+      <td>384319.12</td>
+      <td>17627.58</td>
+      <td>53.44</td>
+      <td>8.20</td>
+      <td>3.34</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>003039.SZ</td>
+      <td>顺控发展</td>
+      <td>水务</td>
+      <td>1</td>
+      <td>9.98</td>
+      <td>9.80</td>
+      <td>13.77</td>
+      <td>230127.73</td>
+      <td>30154.45</td>
+      <td>85.03</td>
+      <td>17.06</td>
+      <td>1.31</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>003043.SZ</td>
+      <td>华亚智能</td>
+      <td>半导体</td>
+      <td>1</td>
+      <td>9.99</td>
+      <td>9.80</td>
+      <td>45.90</td>
+      <td>74043.40</td>
+      <td>33383.62</td>
+      <td>44.51</td>
+      <td>9.75</td>
+      <td>1.66</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>300056.SZ</td>
+      <td>中创环保</td>
+      <td>环境保护</td>
+      <td>1</td>
+      <td>19.96</td>
+      <td>19.80</td>
+      <td>11.72</td>
+      <td>770305.21</td>
+      <td>85343.87</td>
+      <td>45.14</td>
+      <td>21.97</td>
+      <td>1.71</td>
+      <td>否</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>301655.SZ</td>
+      <td>绿控传动</td>
       <td>汽车配件</td>
       <td>1</td>
+      <td>19.98</td>
+      <td>19.80</td>
+      <td>21.38</td>
+      <td>170618.02</td>
+      <td>35541.66</td>
+      <td>9.61</td>
+      <td>37.94</td>
+      <td>6.41</td>
+      <td>否</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>600363.SH</td>
+      <td>联创光电</td>
+      <td>元器件</td>
+      <td>1</td>
+      <td>9.97</td>
+      <td>9.80</td>
+      <td>7.17</td>
+      <td>367864.06</td>
+      <td>25283.57</td>
+      <td>32.33</td>
+      <td>9.80</td>
+      <td>2.15</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>600467.SH</td>
+      <td>好当家</td>
+      <td>渔业</td>
+      <td>1</td>
+      <td>10.10</td>
+      <td>9.80</td>
+      <td>3.38</td>
+      <td>2792252.08</td>
+      <td>91510.65</td>
+      <td>49.38</td>
+      <td>30.32</td>
+      <td>1.18</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>603122.SH</td>
+      <td>合富中国</td>
+      <td>医药商业</td>
+      <td>1</td>
+      <td>10.04</td>
+      <td>9.80</td>
+      <td>10.96</td>
+      <td>509172.46</td>
+      <td>53077.01</td>
+      <td>43.63</td>
+      <td>27.81</td>
+      <td>2.03</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>603221.SH</td>
+      <td>爱丽家居</td>
+      <td>家居用品</td>
+      <td>1</td>
       <td>10.00</td>
       <td>9.80</td>
-      <td>22.87</td>
-      <td>42809.79</td>
-      <td>9669.83</td>
-      <td>10.37</td>
-      <td>9.44</td>
-      <td>6.32</td>
+      <td>15.51</td>
+      <td>63830.00</td>
+      <td>9788.57</td>
+      <td>37.58</td>
+      <td>9.08</td>
+      <td>0.92</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603395.SH</td>
-      <td>红四方</td>
-      <td>农药化肥</td>
+      <td>20261223</td>
+      <td>603307.SH</td>
+      <td>扬州金泉</td>
+      <td>文教休闲</td>
       <td>1</td>
-      <td>10.01</td>
+      <td>10.00</td>
       <td>9.80</td>
-      <td>20.78</td>
-      <td>106834.84</td>
-      <td>21362.44</td>
-      <td>13.51</td>
-      <td>16.44</td>
-      <td>3.17</td>
+      <td>34.43</td>
+      <td>39921.44</td>
+      <td>13436.56</td>
+      <td>33.45</td>
+      <td>16.20</td>
+      <td>0.74</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603677.SH</td>
-      <td>奇精机械</td>
+      <td>20261223</td>
+      <td>603335.SH</td>
+      <td>迪生力</td>
+      <td>汽车配件</td>
+      <td>1</td>
+      <td>10.04</td>
+      <td>9.80</td>
+      <td>5.92</td>
+      <td>391219.97</td>
+      <td>22392.40</td>
+      <td>25.35</td>
+      <td>16.86</td>
+      <td>1.32</td>
+      <td>是</td>
+      <td>否</td>
+    </tr>
+    <tr>
+      <td>20261223</td>
+      <td>603578.SH</td>
+      <td>三星新材</td>
       <td>家用电器</td>
       <td>1</td>
       <td>10.00</td>
       <td>9.80</td>
-      <td>15.40</td>
-      <td>35835.60</td>
-      <td>5422.62</td>
-      <td>29.66</td>
-      <td>7.09</td>
-      <td>2.31</td>
+      <td>10.34</td>
+      <td>295330.51</td>
+      <td>29695.23</td>
+      <td>18.65</td>
+      <td>37.74</td>
+      <td>1.75</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603696.SH</td>
-      <td>安记食品</td>
-      <td>食品</td>
+      <td>20261223</td>
+      <td>603880.SH</td>
+      <td>南卫股份</td>
+      <td>医疗保健</td>
       <td>1</td>
       <td>9.99</td>
       <td>9.80</td>
-      <td>13.76</td>
-      <td>360415.65</td>
-      <td>47961.11</td>
-      <td>32.36</td>
-      <td>36.23</td>
-      <td>1.74</td>
+      <td>9.47</td>
+      <td>220607.33</td>
+      <td>20554.13</td>
+      <td>27.37</td>
+      <td>14.47</td>
+      <td>1.40</td>
       <td>是</td>
       <td>否</td>
     </tr>
     <tr>
-      <td>20261222</td>
-      <td>603719.SH</td>
-      <td>良品铺子</td>
-      <td>食品</td>
+      <td>20261223</td>
+      <td>605108.SH</td>
+      <td>同庆楼</td>
+      <td>酒店餐饮</td>
       <td>1</td>
-      <td>9.99</td>
+      <td>10.02</td>
       <td>9.80</td>
-      <td>10.13</td>
-      <td>115909.00</td>
-      <td>11411.84</td>
-      <td>40.32</td>
-      <td>6.30</td>
-      <td>2.31</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>603755.SH</td>
-      <td>日辰股份</td>
-      <td>食品</td>
-      <td>1</td>
-      <td>9.99</td>
-      <td>9.80</td>
-      <td>28.40</td>
-      <td>52756.00</td>
-      <td>14577.97</td>
-      <td>28.01</td>
-      <td>12.92</td>
-      <td>3.03</td>
-      <td>是</td>
-      <td>否</td>
-    </tr>
-    <tr>
-      <td>20261222</td>
-      <td>605179.SH</td>
-      <td>一鸣食品</td>
-      <td>乳制品</td>
-      <td>1</td>
-      <td>9.98</td>
-      <td>9.80</td>
-      <td>27.00</td>
-      <td>411071.56</td>
-      <td>104551.49</td>
-      <td>108.27</td>
-      <td>49.23</td>
-      <td>1.28</td>
+      <td>13.50</td>
+      <td>92228.43</td>
+      <td>12173.33</td>
+      <td>34.97</td>
+      <td>11.43</td>
+      <td>2.03</td>
       <td>是</td>
       <td>否</td>
     </tr>
   </tbody>
 </table></div></section>
-<section class="panel"><h2>配套数据文件</h2><div class="downloads"><a href="monster_pool_20261222.csv" download>观察池 CSV</a><a href="limit_up_detail_20261222.csv" download>涨停明细 CSV</a><a href="screening_summary_20261222.json" download>运行摘要 JSON</a></div></section>
+<section class="panel"><h2>配套数据文件</h2><div class="downloads"><a href="monster_pool_20261223.csv" download>观察池 CSV</a><a href="limit_up_detail_20261223.csv" download>涨停明细 CSV</a><a href="screening_summary_20261223.json" download>运行摘要 JSON</a></div></section>
 <footer>首封时间、炸板次数、封单额、概念板块和主力资金未参与评分：首封时间、炸板次数、封单额、概念板块、主力资金。<br>本页面仅用于历史数据筛选和研究，不构成投资建议。</footer></main>
 <script>
 function filterTable(inputId,tableId){var query=document.getElementById(inputId).value.toLowerCase();document.querySelectorAll('#'+tableId+' tbody tr').forEach(function(row){row.style.display=row.textContent.toLowerCase().includes(query)?'':'none';});}
